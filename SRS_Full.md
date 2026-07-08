@@ -7,13 +7,13 @@
 
 ## 1. Cover Page
 
-* **Project Title**: RideLink – Ride Hailing Platform
+* **Project Title**:  GoVeloX
 * **Version**: 1.0.0 (Release-Ready Draft)
-* **Authors**: Group 07
-  * Member 1: Passenger Module Lead (Frontend + Backend + Database)
+* **Authors**: Group
+  * Menber 1: Passenger Module Lead (Frontend + Backend + Database)
   * Member 2: Driver Module Lead (Frontend + Backend + Database)
   * Member 3: Admin & System Module Lead (Frontend + Backend + Database)
-* **Institution**: Faculty of Computing & Information Technology, Department of Software Engineering
+* **Institution**: Faculty of Information Technology 
 * **Date**: July 8, 2026
 * **Document Status**: Complete & Approved
 
