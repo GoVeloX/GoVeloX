@@ -1,0 +1,124 @@
+{
+  "admins": [
+    {
+      "id": 1,
+      "first_name": "Super",
+      "last_name": "Admin",
+      "email": "admin@govelox.com",
+      "password_hash": "$2a$10$tjgurByKuxvZke8KPcYFvumEAV5oj12eT9JaP.wquLUbJYM7zRLVm",
+      "role": "Super Admin",
+      "mfa_secret": "KVKVE43VJYZE2KDE",
+      "mfa_enabled": false,
+      "reset_token": null,
+      "reset_token_expiry": null
+    },
+    {
+      "id": 2,
+      "first_name": "Jane",
+      "last_name": "Finance",
+      "email": "finance@govelox.com",
+      "password_hash": "$2a$10$Bz6RkWcdvodpdplp89l3suOJSk2v1mFFF6Rp5uN2kw90YxnbHQCty",
+      "role": "Finance Manager",
+      "mfa_secret": null,
+      "mfa_enabled": false,
+      "reset_token": null,
+      "reset_token_expiry": null
+    },
+    {
+      "id": 3,
+      "first_name": "Mark",
+      "last_name": "Support",
+      "email": "support@govelox.com",
+      "password_hash": "$2a$10$d3tCGNKW1jpS.4bGhCF35.igBNNoltY8ImG/ex8Ad87ZcYVTBIqrS",
+      "role": "Customer Support",
+      "mfa_secret": null,
+      "mfa_enabled": false,
+      "reset_token": null,
+      "reset_token_expiry": null
+    },
+    {
+      "id": 4,
+      "first_name": "Robert",
+      "last_name": "Reader",
+      "email": "readonly@govelox.com",
+      "password_hash": "$2a$10$21U8UKuqPlMOIz7LeQ73gulxa5ETYJXJ98urdYb/y6Lznc7pKOlAq",
+      "role": "Read-only Admin",
+      "mfa_secret": null,
+      "mfa_enabled": false,
+      "reset_token": null,
+      "reset_token_expiry": null
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": 1,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "SYSTEM_INIT",
+      "details": "Mock database initialized with default administrative accounts.",
+      "ip_address": "127.0.0.1",
+      "user_agent": "System",
+      "created_at": "2026-07-11T12:52:50.423Z"
+    },
+    {
+      "id": 2,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "LOGIN",
+      "details": "Admin authenticated successfully",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "created_at": "2026-07-14T13:04:26.179Z"
+    }
+  ],
+  "login_history": [
+    {
+      "id": 1,
+      "email": "admin@govelox.com",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "status": "SUCCESS",
+      "attempt_time": "2026-07-14T13:04:26.176Z"
+    }
+  ],
+  "dashboard": {
+    "total_users": 12450,
+    "total_drivers": 1840,
+    "total_vehicles": 1620,
+    "todays_rides": 342,
+    "revenue_summary": {
+      "today": 124500,
+      "weekly": 845000,
+      "monthly": 3250000,
+      "currency": "LKR"
+    },
+    "active_drivers": 18,
+    "pending_vehicle_approvals": 3,
+    "recent_activities": [
+      {
+        "id": 1,
+        "type": "driver_approval",
+        "text": "Driver Amara Silva registered vehicle WP CAD-8921",
+        "time": "10 mins ago"
+      },
+      {
+        "id": 2,
+        "type": "support_ticket",
+        "text": "Support Staff Mark resolved ticket #982",
+        "time": "25 mins ago"
+      },
+      {
+        "id": 3,
+        "type": "security_alert",
+        "text": "Super Admin enabled MFA secret",
+        "time": "1 hour ago"
+      },
+      {
+        "id": 4,
+        "type": "ride_alert",
+        "text": "Surge pricing multiplier adjusted to 1.4x (High demand)",
+        "time": "2 hours ago"
+      }
+    ]
+  }
+}
