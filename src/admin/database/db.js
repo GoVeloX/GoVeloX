@@ -112,6 +112,87 @@ let mockData = {
   }
 };
 
+// ─── Customer Support Module: initial data generators ────────────────────────
+
+function getInitialComplaints() {
+  return [
+    { id: 1001, ticket_no: 'CMP-1001', user_id: 101, user_name: 'Kasun Perera', driver_id: 401, driver_name: 'Amara Silva', category: 'Driver Behaviour', subject: 'Driver was rude and used inappropriate language', description: 'The driver was very rude throughout the trip and used inappropriate language when I asked him to change the route. I felt unsafe and uncomfortable during the entire journey.', status: 'OPEN', priority: 'HIGH', assigned_to: null, replies: [], created_at: new Date(Date.now() - 3600000 * 2).toISOString() },
+    { id: 1002, ticket_no: 'CMP-1002', user_id: 102, user_name: 'Dilini Silva', driver_id: 402, driver_name: 'Sunil Cooray', category: 'Overcharging', subject: 'Charged more than the fare estimate shown', description: 'The app showed a fare estimate of LKR 450 but I was charged LKR 780 at the end of the trip. The driver claimed there was traffic surcharge but no surge was shown on the app.', status: 'ASSIGNED', priority: 'MEDIUM', assigned_to: 'Mark Support', replies: [{ id: 1, admin_name: 'Mark Support', message: 'Thank you for reaching out. We are investigating this fare discrepancy. Please provide your trip receipt screenshot.', created_at: new Date(Date.now() - 3600000 * 1).toISOString() }], created_at: new Date(Date.now() - 3600000 * 5).toISOString() },
+    { id: 1003, ticket_no: 'CMP-1003', user_id: 103, user_name: 'Nimal Fernando', driver_id: null, driver_name: null, category: 'App Issue', subject: 'App crashes when booking a ride', description: 'Every time I try to book a ride, the app crashes immediately after selecting the vehicle type. This has been happening for 3 days now.', status: 'IN_PROGRESS', priority: 'HIGH', assigned_to: 'Mark Support', replies: [{ id: 1, admin_name: 'Mark Support', message: 'We have identified the issue with the booking flow on Android 14. Our tech team is working on a fix. Expected release: 48 hours.', created_at: new Date(Date.now() - 3600000 * 3).toISOString() }], created_at: new Date(Date.now() - 3600000 * 24).toISOString() },
+    { id: 1004, ticket_no: 'CMP-1004', user_id: 104, user_name: 'Tharindu Alwis', driver_id: 403, driver_name: 'Kanishka Silva', category: 'Lost Item', subject: 'Left my laptop bag in the vehicle', description: 'I accidentally left my laptop bag (black Lenovo bag) in the tuk-tuk after my ride from Colombo Fort to Nugegoda. The driver was Kanishka. Trip ended around 6:45 PM.', status: 'RESOLVED', priority: 'MEDIUM', assigned_to: 'Mark Support', replies: [{ id: 1, admin_name: 'Mark Support', message: 'We have contacted the driver. He has confirmed finding the bag. Please coordinate with him at +94752222222 for pickup.', created_at: new Date(Date.now() - 3600000 * 10).toISOString() }], created_at: new Date(Date.now() - 3600000 * 24 * 1).toISOString() },
+    { id: 1005, ticket_no: 'CMP-1005', user_id: 101, user_name: 'Kasun Perera', driver_id: 404, driver_name: 'Ruwan Perera', category: 'Safety Concern', subject: 'Driver was speeding dangerously', description: 'The driver was driving at extremely high speeds and refused to slow down even after repeated requests. I had to ask him to stop the vehicle and got out mid-route.', status: 'CLOSED', priority: 'CRITICAL', assigned_to: 'Super Admin', replies: [{ id: 1, admin_name: 'Super Admin', message: 'This has been escalated to our safety team. The driver has been suspended pending investigation. We apologize for the frightening experience.', created_at: new Date(Date.now() - 3600000 * 22).toISOString() }], created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString() },
+    { id: 1006, ticket_no: 'CMP-1006', user_id: 102, user_name: 'Dilini Silva', driver_id: null, driver_name: null, category: 'Payment Issue', subject: 'Double charged for a single trip', description: 'My credit card was charged twice for the same trip ID #GVX-88291. I can see two transactions on my bank statement for LKR 620 each.', status: 'OPEN', priority: 'HIGH', assigned_to: null, replies: [], created_at: new Date(Date.now() - 3600000 * 0.5).toISOString() },
+  ];
+}
+
+function getInitialSupportTickets() {
+  return [
+    { id: 2001, ticket_no: 'TKT-2001', user_id: 101, user_name: 'Kasun Perera', user_email: 'kasun@gmail.com', category: 'Account', subject: 'Cannot reset my password', message: 'I have been trying to reset my password for 2 days but the reset email never arrives in my inbox.', status: 'OPEN', assigned_to: null, created_at: new Date(Date.now() - 3600000 * 1).toISOString() },
+    { id: 2002, ticket_no: 'TKT-2002', user_id: 102, user_name: 'Dilini Silva', user_email: 'dilini@gmail.com', category: 'Billing', subject: 'Request for trip receipt', message: 'I need an official receipt for my trip on July 10th for my company expense claim. Trip ID: GVX-77123.', status: 'RESOLVED', assigned_to: 'Mark Support', created_at: new Date(Date.now() - 3600000 * 8).toISOString() },
+    { id: 2003, ticket_no: 'TKT-2003', user_id: 104, user_name: 'Tharindu Alwis', user_email: 'tharindu@gmail.com', category: 'Technical', subject: 'GPS location not accurate', message: 'The pickup location on the map keeps drifting to a different street, making it hard for drivers to find me.', status: 'IN_PROGRESS', assigned_to: 'Mark Support', created_at: new Date(Date.now() - 3600000 * 15).toISOString() },
+    { id: 2004, ticket_no: 'TKT-2004', user_id: 103, user_name: 'Nimal Fernando', user_email: 'nimal@gmail.com', category: 'General', subject: 'How do I add multiple stops?', message: 'I want to book a ride with multiple stops but cannot figure out how to do it in the app. Please guide me.', status: 'CLOSED', assigned_to: 'Mark Support', created_at: new Date(Date.now() - 3600000 * 24 * 3).toISOString() },
+    { id: 2005, ticket_no: 'TKT-2005', user_id: 101, user_name: 'Kasun Perera', user_email: 'kasun@gmail.com', category: 'Promo', subject: 'Coupon code not working', message: 'I received a promo code SAVE20 via email but when I enter it, it says invalid code.', status: 'OPEN', assigned_to: null, created_at: new Date(Date.now() - 3600000 * 0.25).toISOString() },
+  ];
+}
+
+function getInitialFaqs() {
+  return [
+    { id: 3001, question: 'How do I book a ride?', answer: 'Open the GoVeloX app, enter your destination in the search bar, select your preferred vehicle type (Mini, Sedan, Luxury, or TukTuk), confirm your pickup location, and tap "Book Ride". The nearest available driver will be assigned to you.', category: 'Getting Started', is_published: true, order: 1, created_at: new Date(Date.now() - 3600000 * 24 * 30).toISOString() },
+    { id: 3002, question: 'What payment methods are accepted?', answer: 'GoVeloX accepts cash payments, credit/debit cards (Visa, Mastercard), and GoVeloX wallet credits. You can manage your payment methods in the app under Profile > Payment Methods.', category: 'Payments', is_published: true, order: 2, created_at: new Date(Date.now() - 3600000 * 24 * 29).toISOString() },
+    { id: 3003, question: 'How is the fare calculated?', answer: 'Fares are calculated based on base fare + distance rate + time rate. During peak hours or high demand periods, a surge multiplier may be applied. You will always see the estimated fare before confirming your booking.', category: 'Pricing', is_published: true, order: 3, created_at: new Date(Date.now() - 3600000 * 24 * 28).toISOString() },
+    { id: 3004, question: 'How do I cancel a ride?', answer: 'You can cancel a ride within 2 minutes of booking for free. After 2 minutes, a small cancellation fee may apply. Go to your active booking screen and tap "Cancel Ride".', category: 'Bookings', is_published: true, order: 4, created_at: new Date(Date.now() - 3600000 * 24 * 27).toISOString() },
+    { id: 3005, question: 'What if I left something in the vehicle?', answer: 'If you left an item in a GoVeloX vehicle, go to your trip history, select the trip, and tap "Report Lost Item". We will contact the driver immediately. For urgent matters, call our 24/7 support line.', category: 'Safety', is_published: true, order: 5, created_at: new Date(Date.now() - 3600000 * 24 * 26).toISOString() },
+    { id: 3006, question: 'How do I become a GoVeloX driver?', answer: 'To become a driver, download the GoVeloX Driver app, complete the registration form, upload your driving license, vehicle insurance, and revenue license documents. Our team will verify your documents within 2-3 business days.', category: 'Drivers', is_published: true, order: 6, created_at: new Date(Date.now() - 3600000 * 24 * 25).toISOString() },
+    { id: 3007, question: 'Are rides available 24/7?', answer: 'Yes, GoVeloX operates 24 hours a day, 7 days a week. Driver availability may vary by area and time of day, but we always strive to have drivers available when you need them.', category: 'General', is_published: false, order: 7, created_at: new Date(Date.now() - 3600000 * 24 * 10).toISOString() },
+  ];
+}
+
+function getInitialNotifications() {
+  return [
+    { id: 4001, title: 'System Maintenance Notice', message: 'Scheduled maintenance on July 16 from 2:00 AM to 4:00 AM IST. Services may be briefly interrupted.', type: 'SYSTEM', is_read: false, user_id: null, target: 'ALL', created_at: new Date(Date.now() - 3600000 * 1).toISOString() },
+    { id: 4002, title: 'New Complaint Received', message: 'Complaint CMP-1006 has been filed by Dilini Silva regarding a double charge. Priority: HIGH.', type: 'COMPLAINT', is_read: false, user_id: null, target: 'SUPPORT', created_at: new Date(Date.now() - 3600000 * 0.5).toISOString() },
+    { id: 4003, title: 'Driver Verification Pending', message: '3 driver documents are awaiting verification review. Please process within 24 hours.', type: 'ALERT', is_read: true, user_id: null, target: 'ADMIN', created_at: new Date(Date.now() - 3600000 * 3).toISOString() },
+    { id: 4004, title: 'Monthly Revenue Report Ready', message: 'The June 2026 financial report has been generated and is available for download in the Finance section.', type: 'INFO', is_read: true, user_id: null, target: 'FINANCE', created_at: new Date(Date.now() - 3600000 * 24).toISOString() },
+    { id: 4005, title: 'Coupon SAVE20 Expiring Soon', message: 'Promotional coupon SAVE20 expires in 48 hours. 142 uses remaining out of 500 quota.', type: 'WARNING', is_read: false, user_id: null, target: 'ADMIN', created_at: new Date(Date.now() - 3600000 * 6).toISOString() },
+  ];
+}
+
+function getInitialCoupons() {
+  return [
+    { id: 5001, code: 'WELCOME50', type: 'PERCENTAGE', discount_value: 50, min_order_value: 200, max_discount: 300, usage_limit: 1000, used_count: 347, is_active: true, is_expired: false, valid_from: new Date(Date.now() - 3600000 * 24 * 30).toISOString(), valid_until: new Date(Date.now() + 3600000 * 24 * 30).toISOString(), description: 'Welcome discount for new users — 50% off first ride', created_at: new Date(Date.now() - 3600000 * 24 * 30).toISOString() },
+    { id: 5002, code: 'SAVE20', type: 'PERCENTAGE', discount_value: 20, min_order_value: 150, max_discount: 200, usage_limit: 500, used_count: 358, is_active: true, is_expired: false, valid_from: new Date(Date.now() - 3600000 * 24 * 10).toISOString(), valid_until: new Date(Date.now() + 3600000 * 48).toISOString(), description: 'Seasonal 20% discount promotion', created_at: new Date(Date.now() - 3600000 * 24 * 10).toISOString() },
+    { id: 5003, code: 'FLAT100', type: 'FIXED', discount_value: 100, min_order_value: 500, max_discount: 100, usage_limit: 200, used_count: 200, is_active: false, is_expired: true, valid_from: new Date(Date.now() - 3600000 * 24 * 60).toISOString(), valid_until: new Date(Date.now() - 3600000 * 24 * 5).toISOString(), description: 'LKR 100 flat off on rides above LKR 500', created_at: new Date(Date.now() - 3600000 * 24 * 60).toISOString() },
+    { id: 5004, code: 'LUXURY30', type: 'PERCENTAGE', discount_value: 30, min_order_value: 800, max_discount: 500, usage_limit: 100, used_count: 12, is_active: true, is_expired: false, valid_from: new Date(Date.now() - 3600000 * 24 * 2).toISOString(), valid_until: new Date(Date.now() + 3600000 * 24 * 15).toISOString(), description: '30% off all Luxury category rides', created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString() },
+    { id: 5005, code: 'RAINY50', type: 'FIXED', discount_value: 50, min_order_value: 0, max_discount: 50, usage_limit: 2000, used_count: 1043, is_active: false, is_expired: false, valid_from: new Date(Date.now() - 3600000 * 24 * 5).toISOString(), valid_until: new Date(Date.now() + 3600000 * 24 * 10).toISOString(), description: 'Rainy season LKR 50 discount — currently deactivated', created_at: new Date(Date.now() - 3600000 * 24 * 5).toISOString() },
+  ];
+}
+
+function getInitialPromotions() {
+  return {
+    banners: [
+      { id: 6001, title: 'Monsoon Madness Sale', subtitle: 'Up to 50% off all rides this monsoon season!', image_url: 'https://images.unsplash.com/photo-1618606786792-34ea1fa72bf3?w=800', link_url: '/promotions/monsoon', is_active: true, position: 'HOME_TOP', created_at: new Date(Date.now() - 3600000 * 24 * 5).toISOString() },
+      { id: 6002, title: 'GoVeloX Luxury Experience', subtitle: 'Ride in style — Luxury vehicles available now', image_url: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800', link_url: '/vehicles/luxury', is_active: true, position: 'HOME_MIDDLE', created_at: new Date(Date.now() - 3600000 * 24 * 10).toISOString() },
+      { id: 6003, title: 'Refer & Earn', subtitle: 'Invite friends and earn LKR 200 wallet credit', image_url: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800', link_url: '/referral', is_active: false, position: 'HOME_BOTTOM', created_at: new Date(Date.now() - 3600000 * 24 * 20).toISOString() },
+    ],
+    campaigns: [
+      { id: 7001, name: 'Colombo Night Rides Q3', description: 'Targeted campaign for late-night riders in Colombo city area. Offers 15% discount on rides after 10 PM.', budget: 250000, spent: 87400, target_audience: 'Active users in Colombo district', status: 'ACTIVE', start_date: new Date(Date.now() - 3600000 * 24 * 7).toISOString(), end_date: new Date(Date.now() + 3600000 * 24 * 23).toISOString(), impressions: 14200, conversions: 892, created_at: new Date(Date.now() - 3600000 * 24 * 7).toISOString() },
+      { id: 7002, name: 'Driver Appreciation Week', description: 'Promotional campaign highlighting top-rated drivers and rewarding loyal passengers.', budget: 100000, spent: 100000, target_audience: 'All platform users', status: 'COMPLETED', start_date: new Date(Date.now() - 3600000 * 24 * 30).toISOString(), end_date: new Date(Date.now() - 3600000 * 24 * 23).toISOString(), impressions: 28900, conversions: 2104, created_at: new Date(Date.now() - 3600000 * 24 * 30).toISOString() },
+      { id: 7003, name: 'Back to School Special', description: 'Student discount campaign targeting university areas with 25% off on weekday mornings.', budget: 150000, spent: 0, target_audience: 'Students near university campuses', status: 'DRAFT', start_date: new Date(Date.now() + 3600000 * 24 * 5).toISOString(), end_date: new Date(Date.now() + 3600000 * 24 * 35).toISOString(), impressions: 0, conversions: 0, created_at: new Date(Date.now() - 3600000 * 24 * 1).toISOString() },
+    ],
+    push_notifications: [
+      { id: 8001, title: 'Your ride is 2 minutes away!', body: 'Driver Amara is approaching your pickup location. Please be ready.', target: 'SPECIFIC_USER', status: 'SENT', sent_count: 1, created_at: new Date(Date.now() - 3600000 * 2).toISOString() },
+      { id: 8002, title: '🎉 Weekend Special — 20% Off!', body: 'This weekend only: enjoy 20% off all rides. Use code WEEKEND20. Valid Sat & Sun only.', target: 'ALL_USERS', status: 'SENT', sent_count: 12450, created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString() },
+      { id: 8003, title: '⚡ Surge Alert: High Demand Area', body: 'High demand in your area right now. Fares may be higher than usual. Book quickly!', target: 'ALL_USERS', status: 'SENT', sent_count: 8234, created_at: new Date(Date.now() - 3600000 * 6).toISOString() },
+      { id: 8004, title: 'Complete your profile for 10% off', body: 'Add your profile photo and earn LKR 50 wallet credit plus 10% off your next ride!', target: 'INACTIVE_USERS', status: 'SCHEDULED', sent_count: 0, created_at: new Date(Date.now() - 3600000 * 1).toISOString() },
+    ],
+    offers: [
+      { id: 9001, title: 'First Ride Free', description: 'New users get their first ride completely free up to LKR 400', discount_type: 'PERCENTAGE', discount_value: 100, max_discount: 400, applicable_to: 'NEW_USERS', is_active: true, valid_until: new Date(Date.now() + 3600000 * 24 * 60).toISOString(), created_at: new Date(Date.now() - 3600000 * 24 * 45).toISOString() },
+      { id: 9002, title: 'Loyalty Reward — Gold Tier', description: 'Gold tier members earn 2x GoVeloX points on every ride this month', discount_type: 'POINTS_MULTIPLIER', discount_value: 2, max_discount: null, applicable_to: 'GOLD_MEMBERS', is_active: true, valid_until: new Date(Date.now() + 3600000 * 24 * 15).toISOString(), created_at: new Date(Date.now() - 3600000 * 24 * 15).toISOString() },
+      { id: 9003, title: 'Corporate Ride Package', description: 'Corporate accounts get flat 15% off on all weekday business rides', discount_type: 'PERCENTAGE', discount_value: 15, max_discount: 500, applicable_to: 'CORPORATE', is_active: false, valid_until: new Date(Date.now() + 3600000 * 24 * 90).toISOString(), created_at: new Date(Date.now() - 3600000 * 24 * 20).toISOString() },
+    ]
+  };
+}
+
 function getInitialUsers() {
   return [
     { id: 101, first_name: 'Kasun', last_name: 'Perera', email: 'kasun@gmail.com', phone_number: '+94771234567', role: 'PASSENGER', status: 'ACTIVE', rating: 4.85, created_at: new Date(Date.now() - 3600000 * 24 * 30).toISOString() },
@@ -256,25 +337,27 @@ function loadMockDb() {
       console.log('INFO: Loaded mock database state from mock_db.json');
       
       let dirty = false;
-      if (!mockData.users) {
-        mockData.users = getInitialUsers();
-        dirty = true;
-      }
-      if (!mockData.drivers) {
-        mockData.drivers = getInitialDrivers();
-        dirty = true;
-      }
-      if (!mockData.vehicles) {
-        mockData.vehicles = getInitialVehicles();
-        dirty = true;
-      }
-      if (dirty) {
-        saveMockDb();
-      }
+      if (!mockData.users) { mockData.users = getInitialUsers(); dirty = true; }
+      if (!mockData.drivers) { mockData.drivers = getInitialDrivers(); dirty = true; }
+      if (!mockData.vehicles) { mockData.vehicles = getInitialVehicles(); dirty = true; }
+      // Customer Support Module collections
+      if (!mockData.complaints) { mockData.complaints = getInitialComplaints(); dirty = true; }
+      if (!mockData.support_tickets) { mockData.support_tickets = getInitialSupportTickets(); dirty = true; }
+      if (!mockData.faqs) { mockData.faqs = getInitialFaqs(); dirty = true; }
+      if (!mockData.notifications) { mockData.notifications = getInitialNotifications(); dirty = true; }
+      if (!mockData.coupons) { mockData.coupons = getInitialCoupons(); dirty = true; }
+      if (!mockData.promotions) { mockData.promotions = getInitialPromotions(); dirty = true; }
+      if (dirty) { saveMockDb(); }
     } else {
       mockData.users = getInitialUsers();
       mockData.drivers = getInitialDrivers();
       mockData.vehicles = getInitialVehicles();
+      mockData.complaints = getInitialComplaints();
+      mockData.support_tickets = getInitialSupportTickets();
+      mockData.faqs = getInitialFaqs();
+      mockData.notifications = getInitialNotifications();
+      mockData.coupons = getInitialCoupons();
+      mockData.promotions = getInitialPromotions();
       saveMockDb();
     }
   } catch (err) {
@@ -1358,6 +1441,287 @@ export async function approveVehicle(id) {
     }
     return vehicle;
   }
+}
+
+// ─── Customer Support Module: CRUD Functions ─────────────────────────────────
+
+// --- Complaints ---
+export async function fetchComplaints(search = '', status = 'ALL', priority = 'ALL', page = 1, limit = 10) {
+  let list = [...(mockData.complaints || [])];
+  if (status !== 'ALL') list = list.filter(c => c.status === status);
+  if (priority !== 'ALL') list = list.filter(c => c.priority === priority);
+  if (search) {
+    const term = search.toLowerCase();
+    list = list.filter(c =>
+      c.ticket_no.toLowerCase().includes(term) ||
+      c.user_name.toLowerCase().includes(term) ||
+      c.subject.toLowerCase().includes(term) ||
+      c.category.toLowerCase().includes(term)
+    );
+  }
+  list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  const total = list.length;
+  const paginated = list.slice((page - 1) * limit, page * limit);
+  return { complaints: paginated, total, pages: Math.ceil(total / limit) || 1 };
+}
+
+export async function findComplaintById(id) {
+  return (mockData.complaints || []).find(c => c.id === Number(id)) || null;
+}
+
+export async function assignComplaint(id, assigned_to) {
+  const complaint = (mockData.complaints || []).find(c => c.id === Number(id));
+  if (complaint) {
+    complaint.assigned_to = assigned_to;
+    complaint.status = 'ASSIGNED';
+    saveMockDb();
+  }
+  return complaint;
+}
+
+export async function updateComplaintStatus(id, status) {
+  const complaint = (mockData.complaints || []).find(c => c.id === Number(id));
+  if (complaint) {
+    complaint.status = status;
+    saveMockDb();
+  }
+  return complaint;
+}
+
+export async function addComplaintReply(id, admin_name, message) {
+  const complaint = (mockData.complaints || []).find(c => c.id === Number(id));
+  if (complaint) {
+    const reply = { id: Date.now(), admin_name, message, created_at: new Date().toISOString() };
+    complaint.replies = complaint.replies || [];
+    complaint.replies.push(reply);
+    if (complaint.status === 'OPEN') complaint.status = 'IN_PROGRESS';
+    saveMockDb();
+  }
+  return complaint;
+}
+
+export async function closeComplaint(id) {
+  const complaint = (mockData.complaints || []).find(c => c.id === Number(id));
+  if (complaint) {
+    complaint.status = 'CLOSED';
+    saveMockDb();
+  }
+  return complaint;
+}
+
+// --- Support Tickets ---
+export async function fetchSupportTickets(search = '', status = 'ALL', category = 'ALL', page = 1, limit = 10) {
+  let list = [...(mockData.support_tickets || [])];
+  if (status !== 'ALL') list = list.filter(t => t.status === status);
+  if (category !== 'ALL') list = list.filter(t => t.category === category);
+  if (search) {
+    const term = search.toLowerCase();
+    list = list.filter(t =>
+      t.ticket_no.toLowerCase().includes(term) ||
+      t.user_name.toLowerCase().includes(term) ||
+      t.subject.toLowerCase().includes(term)
+    );
+  }
+  list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  const total = list.length;
+  const paginated = list.slice((page - 1) * limit, page * limit);
+  return { tickets: paginated, total, pages: Math.ceil(total / limit) || 1 };
+}
+
+export async function findSupportTicketById(id) {
+  return (mockData.support_tickets || []).find(t => t.id === Number(id)) || null;
+}
+
+export async function updateSupportTicketStatus(id, status) {
+  const ticket = (mockData.support_tickets || []).find(t => t.id === Number(id));
+  if (ticket) {
+    ticket.status = status;
+    saveMockDb();
+  }
+  return ticket;
+}
+
+// --- FAQs ---
+export async function fetchFaqs(search = '', category = 'ALL', is_published = 'ALL') {
+  let list = [...(mockData.faqs || [])];
+  if (category !== 'ALL') list = list.filter(f => f.category === category);
+  if (is_published !== 'ALL') list = list.filter(f => f.is_published === (is_published === 'true'));
+  if (search) {
+    const term = search.toLowerCase();
+    list = list.filter(f => f.question.toLowerCase().includes(term) || f.answer.toLowerCase().includes(term));
+  }
+  list.sort((a, b) => a.order - b.order);
+  return list;
+}
+
+export async function createFaq(data) {
+  const maxId = Math.max(0, ...(mockData.faqs || []).map(f => f.id));
+  const maxOrder = Math.max(0, ...(mockData.faqs || []).map(f => f.order));
+  const faq = { id: maxId + 1, ...data, order: data.order || maxOrder + 1, created_at: new Date().toISOString() };
+  mockData.faqs = mockData.faqs || [];
+  mockData.faqs.push(faq);
+  saveMockDb();
+  return faq;
+}
+
+export async function updateFaq(id, data) {
+  const faq = (mockData.faqs || []).find(f => f.id === Number(id));
+  if (faq) {
+    Object.assign(faq, data);
+    saveMockDb();
+  }
+  return faq;
+}
+
+export async function deleteFaq(id) {
+  const idx = (mockData.faqs || []).findIndex(f => f.id === Number(id));
+  if (idx !== -1) {
+    const removed = mockData.faqs.splice(idx, 1)[0];
+    saveMockDb();
+    return removed;
+  }
+  return null;
+}
+
+// --- Notifications ---
+export async function fetchNotifications() {
+  const list = [...(mockData.notifications || [])];
+  return list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+}
+
+export async function createNotification(data) {
+  const maxId = Math.max(0, ...(mockData.notifications || []).map(n => n.id));
+  const notification = { id: maxId + 1, ...data, is_read: false, created_at: new Date().toISOString() };
+  mockData.notifications = mockData.notifications || [];
+  mockData.notifications.unshift(notification);
+  saveMockDb();
+  return notification;
+}
+
+export async function markNotificationRead(id) {
+  const notification = (mockData.notifications || []).find(n => n.id === Number(id));
+  if (notification) {
+    notification.is_read = true;
+    saveMockDb();
+  }
+  return notification;
+}
+
+// --- Coupons ---
+export async function fetchCoupons(search = '', status = 'ALL', type = 'ALL', page = 1, limit = 10) {
+  let list = [...(mockData.coupons || [])];
+  if (status === 'ACTIVE') list = list.filter(c => c.is_active && !c.is_expired);
+  else if (status === 'INACTIVE') list = list.filter(c => !c.is_active && !c.is_expired);
+  else if (status === 'EXPIRED') list = list.filter(c => c.is_expired);
+  if (type !== 'ALL') list = list.filter(c => c.type === type);
+  if (search) {
+    const term = search.toLowerCase();
+    list = list.filter(c => c.code.toLowerCase().includes(term) || (c.description && c.description.toLowerCase().includes(term)));
+  }
+  list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  const total = list.length;
+  const paginated = list.slice((page - 1) * limit, page * limit);
+  return { coupons: paginated, total, pages: Math.ceil(total / limit) || 1 };
+}
+
+export async function createCoupon(data) {
+  const existing = (mockData.coupons || []).find(c => c.code === data.code.toUpperCase());
+  if (existing) throw new Error('Coupon code already exists.');
+  const maxId = Math.max(0, ...(mockData.coupons || []).map(c => c.id));
+  const coupon = { id: maxId + 1, ...data, code: data.code.toUpperCase(), used_count: 0, is_active: true, is_expired: false, created_at: new Date().toISOString() };
+  mockData.coupons = mockData.coupons || [];
+  mockData.coupons.push(coupon);
+  saveMockDb();
+  return coupon;
+}
+
+export async function updateCoupon(id, data) {
+  const coupon = (mockData.coupons || []).find(c => c.id === Number(id));
+  if (coupon) {
+    if (data.code) data.code = data.code.toUpperCase();
+    Object.assign(coupon, data);
+    saveMockDb();
+  }
+  return coupon;
+}
+
+export async function deleteCoupon(id) {
+  const idx = (mockData.coupons || []).findIndex(c => c.id === Number(id));
+  if (idx !== -1) {
+    const removed = mockData.coupons.splice(idx, 1)[0];
+    saveMockDb();
+    return removed;
+  }
+  return null;
+}
+
+export async function activateCoupon(id) {
+  const coupon = (mockData.coupons || []).find(c => c.id === Number(id));
+  if (coupon) { coupon.is_active = true; coupon.is_expired = false; saveMockDb(); }
+  return coupon;
+}
+
+export async function expireCoupon(id) {
+  const coupon = (mockData.coupons || []).find(c => c.id === Number(id));
+  if (coupon) { coupon.is_active = false; coupon.is_expired = true; saveMockDb(); }
+  return coupon;
+}
+
+// --- Promotions ---
+export async function fetchBanners() { return mockData.promotions?.banners || []; }
+export async function createBanner(data) {
+  const maxId = Math.max(0, ...(mockData.promotions.banners || []).map(b => b.id));
+  const banner = { id: maxId + 1, ...data, is_active: true, created_at: new Date().toISOString() };
+  mockData.promotions.banners.push(banner); saveMockDb(); return banner;
+}
+export async function updateBanner(id, data) {
+  const banner = (mockData.promotions?.banners || []).find(b => b.id === Number(id));
+  if (banner) { Object.assign(banner, data); saveMockDb(); } return banner;
+}
+export async function deleteBanner(id) {
+  const idx = (mockData.promotions?.banners || []).findIndex(b => b.id === Number(id));
+  if (idx !== -1) { const r = mockData.promotions.banners.splice(idx, 1)[0]; saveMockDb(); return r; } return null;
+}
+
+export async function fetchCampaigns() { return mockData.promotions?.campaigns || []; }
+export async function createCampaign(data) {
+  const maxId = Math.max(0, ...(mockData.promotions.campaigns || []).map(c => c.id));
+  const campaign = { id: maxId + 1, ...data, spent: 0, impressions: 0, conversions: 0, created_at: new Date().toISOString() };
+  mockData.promotions.campaigns.push(campaign); saveMockDb(); return campaign;
+}
+export async function updateCampaign(id, data) {
+  const campaign = (mockData.promotions?.campaigns || []).find(c => c.id === Number(id));
+  if (campaign) { Object.assign(campaign, data); saveMockDb(); } return campaign;
+}
+export async function deleteCampaign(id) {
+  const idx = (mockData.promotions?.campaigns || []).findIndex(c => c.id === Number(id));
+  if (idx !== -1) { const r = mockData.promotions.campaigns.splice(idx, 1)[0]; saveMockDb(); return r; } return null;
+}
+
+export async function fetchPushNotifications() { return mockData.promotions?.push_notifications || []; }
+export async function createPushNotification(data) {
+  const maxId = Math.max(0, ...(mockData.promotions.push_notifications || []).map(n => n.id));
+  const notif = { id: maxId + 1, ...data, status: 'SENT', sent_count: data.target === 'ALL_USERS' ? 12450 : 0, created_at: new Date().toISOString() };
+  mockData.promotions.push_notifications.unshift(notif); saveMockDb(); return notif;
+}
+export async function deletePushNotification(id) {
+  const idx = (mockData.promotions?.push_notifications || []).findIndex(n => n.id === Number(id));
+  if (idx !== -1) { const r = mockData.promotions.push_notifications.splice(idx, 1)[0]; saveMockDb(); return r; } return null;
+}
+
+export async function fetchOffers() { return mockData.promotions?.offers || []; }
+export async function createOffer(data) {
+  const maxId = Math.max(0, ...(mockData.promotions.offers || []).map(o => o.id));
+  const offer = { id: maxId + 1, ...data, created_at: new Date().toISOString() };
+  mockData.promotions.offers.push(offer); saveMockDb(); return offer;
+}
+export async function updateOffer(id, data) {
+  const offer = (mockData.promotions?.offers || []).find(o => o.id === Number(id));
+  if (offer) { Object.assign(offer, data); saveMockDb(); } return offer;
+}
+export async function deleteOffer(id) {
+  const idx = (mockData.promotions?.offers || []).findIndex(o => o.id === Number(id));
+  if (idx !== -1) { const r = mockData.promotions.offers.splice(idx, 1)[0]; saveMockDb(); return r; } return null;
 }
 
 export async function rejectVehicle(id, reason) {

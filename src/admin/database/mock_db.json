@@ -7,7 +7,7 @@
       "email": "admin@govelox.com",
       "password_hash": "$2a$10$tjgurByKuxvZke8KPcYFvumEAV5oj12eT9JaP.wquLUbJYM7zRLVm",
       "role": "Super Admin",
-      "mfa_secret": "KVKVE43VJYZE2KDE",
+      "mfa_secret": "Q35DKGESXRHHPZNN",
       "mfa_enabled": false,
       "reset_token": null,
       "reset_token_expiry": null
@@ -169,6 +169,46 @@
       "ip_address": "::1",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
       "created_at": "2026-07-15T07:24:40.127Z"
+    },
+    {
+      "id": 13,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "LOGIN",
+      "details": "Admin authenticated successfully",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "created_at": "2026-07-15T16:45:20.931Z"
+    },
+    {
+      "id": 14,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "LOGIN",
+      "details": "Admin authenticated successfully",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "created_at": "2026-07-15T17:10:39.385Z"
+    },
+    {
+      "id": 15,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "COMPLAINT_ASSIGNED",
+      "details": "Complaint CMP-1001 assigned to Mark Support",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "created_at": "2026-07-15T17:13:14.651Z"
+    },
+    {
+      "id": 16,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "MFA_SETUP_INIT",
+      "details": "Initiated MFA configuration setup.",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "created_at": "2026-07-15T17:13:27.277Z"
     }
   ],
   "login_history": [
@@ -195,6 +235,22 @@
       "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
       "status": "SUCCESS",
       "attempt_time": "2026-07-15T07:18:01.605Z"
+    },
+    {
+      "id": 4,
+      "email": "admin@govelox.com",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "status": "SUCCESS",
+      "attempt_time": "2026-07-15T16:45:20.927Z"
+    },
+    {
+      "id": 5,
+      "email": "admin@govelox.com",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "status": "SUCCESS",
+      "attempt_time": "2026-07-15T17:10:39.377Z"
     }
   ],
   "dashboard": {
@@ -442,5 +498,551 @@
         "exterior_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500"
       }
     }
-  ]
+  ],
+  "complaints": [
+    {
+      "id": 1001,
+      "ticket_no": "CMP-1001",
+      "user_id": 101,
+      "user_name": "Kasun Perera",
+      "driver_id": 401,
+      "driver_name": "Amara Silva",
+      "category": "Driver Behaviour",
+      "subject": "Driver was rude and used inappropriate language",
+      "description": "The driver was very rude throughout the trip and used inappropriate language when I asked him to change the route. I felt unsafe and uncomfortable during the entire journey.",
+      "status": "ASSIGNED",
+      "priority": "HIGH",
+      "assigned_to": "Mark Support",
+      "replies": [],
+      "created_at": "2026-07-15T14:58:15.900Z"
+    },
+    {
+      "id": 1002,
+      "ticket_no": "CMP-1002",
+      "user_id": 102,
+      "user_name": "Dilini Silva",
+      "driver_id": 402,
+      "driver_name": "Sunil Cooray",
+      "category": "Overcharging",
+      "subject": "Charged more than the fare estimate shown",
+      "description": "The app showed a fare estimate of LKR 450 but I was charged LKR 780 at the end of the trip. The driver claimed there was traffic surcharge but no surge was shown on the app.",
+      "status": "ASSIGNED",
+      "priority": "MEDIUM",
+      "assigned_to": "Mark Support",
+      "replies": [
+        {
+          "id": 1,
+          "admin_name": "Mark Support",
+          "message": "Thank you for reaching out. We are investigating this fare discrepancy. Please provide your trip receipt screenshot.",
+          "created_at": "2026-07-15T15:58:15.900Z"
+        }
+      ],
+      "created_at": "2026-07-15T11:58:15.900Z"
+    },
+    {
+      "id": 1003,
+      "ticket_no": "CMP-1003",
+      "user_id": 103,
+      "user_name": "Nimal Fernando",
+      "driver_id": null,
+      "driver_name": null,
+      "category": "App Issue",
+      "subject": "App crashes when booking a ride",
+      "description": "Every time I try to book a ride, the app crashes immediately after selecting the vehicle type. This has been happening for 3 days now.",
+      "status": "IN_PROGRESS",
+      "priority": "HIGH",
+      "assigned_to": "Mark Support",
+      "replies": [
+        {
+          "id": 1,
+          "admin_name": "Mark Support",
+          "message": "We have identified the issue with the booking flow on Android 14. Our tech team is working on a fix. Expected release: 48 hours.",
+          "created_at": "2026-07-15T13:58:15.900Z"
+        }
+      ],
+      "created_at": "2026-07-14T16:58:15.900Z"
+    },
+    {
+      "id": 1004,
+      "ticket_no": "CMP-1004",
+      "user_id": 104,
+      "user_name": "Tharindu Alwis",
+      "driver_id": 403,
+      "driver_name": "Kanishka Silva",
+      "category": "Lost Item",
+      "subject": "Left my laptop bag in the vehicle",
+      "description": "I accidentally left my laptop bag (black Lenovo bag) in the tuk-tuk after my ride from Colombo Fort to Nugegoda. The driver was Kanishka. Trip ended around 6:45 PM.",
+      "status": "RESOLVED",
+      "priority": "MEDIUM",
+      "assigned_to": "Mark Support",
+      "replies": [
+        {
+          "id": 1,
+          "admin_name": "Mark Support",
+          "message": "We have contacted the driver. He has confirmed finding the bag. Please coordinate with him at +94752222222 for pickup.",
+          "created_at": "2026-07-15T06:58:15.900Z"
+        }
+      ],
+      "created_at": "2026-07-14T16:58:15.900Z"
+    },
+    {
+      "id": 1005,
+      "ticket_no": "CMP-1005",
+      "user_id": 101,
+      "user_name": "Kasun Perera",
+      "driver_id": 404,
+      "driver_name": "Ruwan Perera",
+      "category": "Safety Concern",
+      "subject": "Driver was speeding dangerously",
+      "description": "The driver was driving at extremely high speeds and refused to slow down even after repeated requests. I had to ask him to stop the vehicle and got out mid-route.",
+      "status": "CLOSED",
+      "priority": "CRITICAL",
+      "assigned_to": "Super Admin",
+      "replies": [
+        {
+          "id": 1,
+          "admin_name": "Super Admin",
+          "message": "This has been escalated to our safety team. The driver has been suspended pending investigation. We apologize for the frightening experience.",
+          "created_at": "2026-07-14T18:58:15.900Z"
+        }
+      ],
+      "created_at": "2026-07-13T16:58:15.900Z"
+    },
+    {
+      "id": 1006,
+      "ticket_no": "CMP-1006",
+      "user_id": 102,
+      "user_name": "Dilini Silva",
+      "driver_id": null,
+      "driver_name": null,
+      "category": "Payment Issue",
+      "subject": "Double charged for a single trip",
+      "description": "My credit card was charged twice for the same trip ID #GVX-88291. I can see two transactions on my bank statement for LKR 620 each.",
+      "status": "OPEN",
+      "priority": "HIGH",
+      "assigned_to": null,
+      "replies": [],
+      "created_at": "2026-07-15T16:28:15.900Z"
+    }
+  ],
+  "support_tickets": [
+    {
+      "id": 2001,
+      "ticket_no": "TKT-2001",
+      "user_id": 101,
+      "user_name": "Kasun Perera",
+      "user_email": "kasun@gmail.com",
+      "category": "Account",
+      "subject": "Cannot reset my password",
+      "message": "I have been trying to reset my password for 2 days but the reset email never arrives in my inbox.",
+      "status": "OPEN",
+      "assigned_to": null,
+      "created_at": "2026-07-15T15:58:15.900Z"
+    },
+    {
+      "id": 2002,
+      "ticket_no": "TKT-2002",
+      "user_id": 102,
+      "user_name": "Dilini Silva",
+      "user_email": "dilini@gmail.com",
+      "category": "Billing",
+      "subject": "Request for trip receipt",
+      "message": "I need an official receipt for my trip on July 10th for my company expense claim. Trip ID: GVX-77123.",
+      "status": "RESOLVED",
+      "assigned_to": "Mark Support",
+      "created_at": "2026-07-15T08:58:15.900Z"
+    },
+    {
+      "id": 2003,
+      "ticket_no": "TKT-2003",
+      "user_id": 104,
+      "user_name": "Tharindu Alwis",
+      "user_email": "tharindu@gmail.com",
+      "category": "Technical",
+      "subject": "GPS location not accurate",
+      "message": "The pickup location on the map keeps drifting to a different street, making it hard for drivers to find me.",
+      "status": "IN_PROGRESS",
+      "assigned_to": "Mark Support",
+      "created_at": "2026-07-15T01:58:15.900Z"
+    },
+    {
+      "id": 2004,
+      "ticket_no": "TKT-2004",
+      "user_id": 103,
+      "user_name": "Nimal Fernando",
+      "user_email": "nimal@gmail.com",
+      "category": "General",
+      "subject": "How do I add multiple stops?",
+      "message": "I want to book a ride with multiple stops but cannot figure out how to do it in the app. Please guide me.",
+      "status": "CLOSED",
+      "assigned_to": "Mark Support",
+      "created_at": "2026-07-12T16:58:15.900Z"
+    },
+    {
+      "id": 2005,
+      "ticket_no": "TKT-2005",
+      "user_id": 101,
+      "user_name": "Kasun Perera",
+      "user_email": "kasun@gmail.com",
+      "category": "Promo",
+      "subject": "Coupon code not working",
+      "message": "I received a promo code SAVE20 via email but when I enter it, it says invalid code.",
+      "status": "OPEN",
+      "assigned_to": null,
+      "created_at": "2026-07-15T16:43:15.900Z"
+    }
+  ],
+  "faqs": [
+    {
+      "id": 3001,
+      "question": "How do I book a ride?",
+      "answer": "Open the GoVeloX app, enter your destination in the search bar, select your preferred vehicle type (Mini, Sedan, Luxury, or TukTuk), confirm your pickup location, and tap \"Book Ride\". The nearest available driver will be assigned to you.",
+      "category": "Getting Started",
+      "is_published": true,
+      "order": 1,
+      "created_at": "2026-06-15T16:58:15.900Z"
+    },
+    {
+      "id": 3002,
+      "question": "What payment methods are accepted?",
+      "answer": "GoVeloX accepts cash payments, credit/debit cards (Visa, Mastercard), and GoVeloX wallet credits. You can manage your payment methods in the app under Profile > Payment Methods.",
+      "category": "Payments",
+      "is_published": true,
+      "order": 2,
+      "created_at": "2026-06-16T16:58:15.900Z"
+    },
+    {
+      "id": 3003,
+      "question": "How is the fare calculated?",
+      "answer": "Fares are calculated based on base fare + distance rate + time rate. During peak hours or high demand periods, a surge multiplier may be applied. You will always see the estimated fare before confirming your booking.",
+      "category": "Pricing",
+      "is_published": true,
+      "order": 3,
+      "created_at": "2026-06-17T16:58:15.900Z"
+    },
+    {
+      "id": 3004,
+      "question": "How do I cancel a ride?",
+      "answer": "You can cancel a ride within 2 minutes of booking for free. After 2 minutes, a small cancellation fee may apply. Go to your active booking screen and tap \"Cancel Ride\".",
+      "category": "Bookings",
+      "is_published": true,
+      "order": 4,
+      "created_at": "2026-06-18T16:58:15.900Z"
+    },
+    {
+      "id": 3005,
+      "question": "What if I left something in the vehicle?",
+      "answer": "If you left an item in a GoVeloX vehicle, go to your trip history, select the trip, and tap \"Report Lost Item\". We will contact the driver immediately. For urgent matters, call our 24/7 support line.",
+      "category": "Safety",
+      "is_published": true,
+      "order": 5,
+      "created_at": "2026-06-19T16:58:15.900Z"
+    },
+    {
+      "id": 3006,
+      "question": "How do I become a GoVeloX driver?",
+      "answer": "To become a driver, download the GoVeloX Driver app, complete the registration form, upload your driving license, vehicle insurance, and revenue license documents. Our team will verify your documents within 2-3 business days.",
+      "category": "Drivers",
+      "is_published": true,
+      "order": 6,
+      "created_at": "2026-06-20T16:58:15.900Z"
+    },
+    {
+      "id": 3007,
+      "question": "Are rides available 24/7?",
+      "answer": "Yes, GoVeloX operates 24 hours a day, 7 days a week. Driver availability may vary by area and time of day, but we always strive to have drivers available when you need them.",
+      "category": "General",
+      "is_published": false,
+      "order": 7,
+      "created_at": "2026-07-05T16:58:15.900Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 4001,
+      "title": "System Maintenance Notice",
+      "message": "Scheduled maintenance on July 16 from 2:00 AM to 4:00 AM IST. Services may be briefly interrupted.",
+      "type": "SYSTEM",
+      "is_read": false,
+      "user_id": null,
+      "target": "ALL",
+      "created_at": "2026-07-15T15:58:15.901Z"
+    },
+    {
+      "id": 4002,
+      "title": "New Complaint Received",
+      "message": "Complaint CMP-1006 has been filed by Dilini Silva regarding a double charge. Priority: HIGH.",
+      "type": "COMPLAINT",
+      "is_read": false,
+      "user_id": null,
+      "target": "SUPPORT",
+      "created_at": "2026-07-15T16:28:15.901Z"
+    },
+    {
+      "id": 4003,
+      "title": "Driver Verification Pending",
+      "message": "3 driver documents are awaiting verification review. Please process within 24 hours.",
+      "type": "ALERT",
+      "is_read": true,
+      "user_id": null,
+      "target": "ADMIN",
+      "created_at": "2026-07-15T13:58:15.901Z"
+    },
+    {
+      "id": 4004,
+      "title": "Monthly Revenue Report Ready",
+      "message": "The June 2026 financial report has been generated and is available for download in the Finance section.",
+      "type": "INFO",
+      "is_read": true,
+      "user_id": null,
+      "target": "FINANCE",
+      "created_at": "2026-07-14T16:58:15.901Z"
+    },
+    {
+      "id": 4005,
+      "title": "Coupon SAVE20 Expiring Soon",
+      "message": "Promotional coupon SAVE20 expires in 48 hours. 142 uses remaining out of 500 quota.",
+      "type": "WARNING",
+      "is_read": false,
+      "user_id": null,
+      "target": "ADMIN",
+      "created_at": "2026-07-15T10:58:15.901Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": 5001,
+      "code": "WELCOME50",
+      "type": "PERCENTAGE",
+      "discount_value": 50,
+      "min_order_value": 200,
+      "max_discount": 300,
+      "usage_limit": 1000,
+      "used_count": 347,
+      "is_active": true,
+      "is_expired": false,
+      "valid_from": "2026-06-15T16:58:15.901Z",
+      "valid_until": "2026-08-14T16:58:15.901Z",
+      "description": "Welcome discount for new users — 50% off first ride",
+      "created_at": "2026-06-15T16:58:15.901Z"
+    },
+    {
+      "id": 5002,
+      "code": "SAVE20",
+      "type": "PERCENTAGE",
+      "discount_value": 20,
+      "min_order_value": 150,
+      "max_discount": 200,
+      "usage_limit": 500,
+      "used_count": 358,
+      "is_active": true,
+      "is_expired": false,
+      "valid_from": "2026-07-05T16:58:15.901Z",
+      "valid_until": "2026-07-17T16:58:15.901Z",
+      "description": "Seasonal 20% discount promotion",
+      "created_at": "2026-07-05T16:58:15.901Z"
+    },
+    {
+      "id": 5003,
+      "code": "FLAT100",
+      "type": "FIXED",
+      "discount_value": 100,
+      "min_order_value": 500,
+      "max_discount": 100,
+      "usage_limit": 200,
+      "used_count": 200,
+      "is_active": false,
+      "is_expired": true,
+      "valid_from": "2026-05-16T16:58:15.901Z",
+      "valid_until": "2026-07-10T16:58:15.901Z",
+      "description": "LKR 100 flat off on rides above LKR 500",
+      "created_at": "2026-05-16T16:58:15.901Z"
+    },
+    {
+      "id": 5004,
+      "code": "LUXURY30",
+      "type": "PERCENTAGE",
+      "discount_value": 30,
+      "min_order_value": 800,
+      "max_discount": 500,
+      "usage_limit": 100,
+      "used_count": 12,
+      "is_active": true,
+      "is_expired": false,
+      "valid_from": "2026-07-13T16:58:15.901Z",
+      "valid_until": "2026-07-30T16:58:15.901Z",
+      "description": "30% off all Luxury category rides",
+      "created_at": "2026-07-13T16:58:15.901Z"
+    },
+    {
+      "id": 5005,
+      "code": "RAINY50",
+      "type": "FIXED",
+      "discount_value": 50,
+      "min_order_value": 0,
+      "max_discount": 50,
+      "usage_limit": 2000,
+      "used_count": 1043,
+      "is_active": true,
+      "is_expired": false,
+      "valid_from": "2026-07-10T16:58:15.901Z",
+      "valid_until": "2026-07-25T16:58:15.901Z",
+      "description": "Rainy season LKR 50 discount — currently deactivated",
+      "created_at": "2026-07-10T16:58:15.901Z"
+    }
+  ],
+  "promotions": {
+    "banners": [
+      {
+        "id": 6001,
+        "title": "Monsoon Madness Sale",
+        "subtitle": "Up to 50% off all rides this monsoon season!",
+        "image_url": "https://images.unsplash.com/photo-1618606786792-34ea1fa72bf3?w=800",
+        "link_url": "/promotions/monsoon",
+        "is_active": true,
+        "position": "HOME_TOP",
+        "created_at": "2026-07-10T16:58:15.901Z"
+      },
+      {
+        "id": 6002,
+        "title": "GoVeloX Luxury Experience",
+        "subtitle": "Ride in style — Luxury vehicles available now",
+        "image_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800",
+        "link_url": "/vehicles/luxury",
+        "is_active": true,
+        "position": "HOME_MIDDLE",
+        "created_at": "2026-07-05T16:58:15.901Z"
+      },
+      {
+        "id": 6003,
+        "title": "Refer & Earn",
+        "subtitle": "Invite friends and earn LKR 200 wallet credit",
+        "image_url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",
+        "link_url": "/referral",
+        "is_active": false,
+        "position": "HOME_BOTTOM",
+        "created_at": "2026-06-25T16:58:15.901Z"
+      }
+    ],
+    "campaigns": [
+      {
+        "id": 7001,
+        "name": "Colombo Night Rides Q3",
+        "description": "Targeted campaign for late-night riders in Colombo city area. Offers 15% discount on rides after 10 PM.",
+        "budget": 250000,
+        "spent": 87400,
+        "target_audience": "Active users in Colombo district",
+        "status": "ACTIVE",
+        "start_date": "2026-07-08T16:58:15.901Z",
+        "end_date": "2026-08-07T16:58:15.901Z",
+        "impressions": 14200,
+        "conversions": 892,
+        "created_at": "2026-07-08T16:58:15.901Z"
+      },
+      {
+        "id": 7002,
+        "name": "Driver Appreciation Week",
+        "description": "Promotional campaign highlighting top-rated drivers and rewarding loyal passengers.",
+        "budget": 100000,
+        "spent": 100000,
+        "target_audience": "All platform users",
+        "status": "COMPLETED",
+        "start_date": "2026-06-15T16:58:15.901Z",
+        "end_date": "2026-06-22T16:58:15.901Z",
+        "impressions": 28900,
+        "conversions": 2104,
+        "created_at": "2026-06-15T16:58:15.901Z"
+      },
+      {
+        "id": 7003,
+        "name": "Back to School Special",
+        "description": "Student discount campaign targeting university areas with 25% off on weekday mornings.",
+        "budget": 150000,
+        "spent": 0,
+        "target_audience": "Students near university campuses",
+        "status": "DRAFT",
+        "start_date": "2026-07-20T16:58:15.901Z",
+        "end_date": "2026-08-19T16:58:15.901Z",
+        "impressions": 0,
+        "conversions": 0,
+        "created_at": "2026-07-14T16:58:15.901Z"
+      }
+    ],
+    "push_notifications": [
+      {
+        "id": 8001,
+        "title": "Your ride is 2 minutes away!",
+        "body": "Driver Amara is approaching your pickup location. Please be ready.",
+        "target": "SPECIFIC_USER",
+        "status": "SENT",
+        "sent_count": 1,
+        "created_at": "2026-07-15T14:58:15.901Z"
+      },
+      {
+        "id": 8002,
+        "title": "🎉 Weekend Special — 20% Off!",
+        "body": "This weekend only: enjoy 20% off all rides. Use code WEEKEND20. Valid Sat & Sun only.",
+        "target": "ALL_USERS",
+        "status": "SENT",
+        "sent_count": 12450,
+        "created_at": "2026-07-13T16:58:15.902Z"
+      },
+      {
+        "id": 8003,
+        "title": "⚡ Surge Alert: High Demand Area",
+        "body": "High demand in your area right now. Fares may be higher than usual. Book quickly!",
+        "target": "ALL_USERS",
+        "status": "SENT",
+        "sent_count": 8234,
+        "created_at": "2026-07-15T10:58:15.902Z"
+      },
+      {
+        "id": 8004,
+        "title": "Complete your profile for 10% off",
+        "body": "Add your profile photo and earn LKR 50 wallet credit plus 10% off your next ride!",
+        "target": "INACTIVE_USERS",
+        "status": "SCHEDULED",
+        "sent_count": 0,
+        "created_at": "2026-07-15T15:58:15.902Z"
+      }
+    ],
+    "offers": [
+      {
+        "id": 9001,
+        "title": "First Ride Free",
+        "description": "New users get their first ride completely free up to LKR 400",
+        "discount_type": "PERCENTAGE",
+        "discount_value": 100,
+        "max_discount": 400,
+        "applicable_to": "NEW_USERS",
+        "is_active": true,
+        "valid_until": "2026-09-13T16:58:15.902Z",
+        "created_at": "2026-05-31T16:58:15.902Z"
+      },
+      {
+        "id": 9002,
+        "title": "Loyalty Reward — Gold Tier",
+        "description": "Gold tier members earn 2x GoVeloX points on every ride this month",
+        "discount_type": "POINTS_MULTIPLIER",
+        "discount_value": 2,
+        "max_discount": null,
+        "applicable_to": "GOLD_MEMBERS",
+        "is_active": true,
+        "valid_until": "2026-07-30T16:58:15.902Z",
+        "created_at": "2026-06-30T16:58:15.902Z"
+      },
+      {
+        "id": 9003,
+        "title": "Corporate Ride Package",
+        "description": "Corporate accounts get flat 15% off on all weekday business rides",
+        "discount_type": "PERCENTAGE",
+        "discount_value": 15,
+        "max_discount": 500,
+        "applicable_to": "CORPORATE",
+        "is_active": false,
+        "valid_until": "2026-10-13T16:58:15.902Z",
+        "created_at": "2026-06-25T16:58:15.902Z"
+      }
+    ]
+  }
 }

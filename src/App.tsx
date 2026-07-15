@@ -1,15 +1,19 @@
 import { useState, useEffect } from 'react';
-import { LayoutDashboard, Shield, Users, Compass, ShieldAlert, UsersRound, LogOut, TrendingUp } from 'lucide-react';
+import { LayoutDashboard, Shield, Users, Compass, ShieldAlert, UsersRound, LogOut, TrendingUp, AlertCircle, LifeBuoy, Tag, Megaphone } from 'lucide-react';
 import AdminLogin from './admin/pages/AdminLogin.tsx';
 import Dashboard from './admin/pages/Dashboard.tsx';
 import SettingsPage from './admin/pages/Settings.tsx';
 import UsersPage from './admin/pages/Users.tsx';
 import DriversPage from './admin/pages/Drivers.tsx';
 import VehiclesPage from './admin/pages/Vehicles.tsx';
+import ComplaintsPage from './admin/pages/Complaints.tsx';
+import CustomerSupportPage from './admin/pages/CustomerSupport.tsx';
+import CouponsPage from './admin/pages/Coupons.tsx';
+import PromotionsPage from './admin/pages/Promotions.tsx';
 
 import { refreshAccessToken } from './admin/services/adminApi.ts';
 
-type PageTab = 'dashboard' | 'settings' | 'users' | 'drivers' | 'vehicles' | 'finance';
+type PageTab = 'dashboard' | 'settings' | 'users' | 'drivers' | 'vehicles' | 'finance' | 'complaints' | 'support' | 'coupons' | 'promotions';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -90,6 +94,12 @@ function App() {
         return role === 'Super Admin'; // Settings panel handles critical logs / admin configs
       case 'finance':
         return ['Super Admin', 'Administrator', 'Finance Manager'].includes(role);
+      case 'complaints':
+      case 'support':
+        return ['Super Admin', 'Administrator', 'Customer Support', 'Read-only Admin'].includes(role);
+      case 'coupons':
+      case 'promotions':
+        return ['Super Admin', 'Administrator', 'Read-only Admin'].includes(role);
       default:
         return false;
     }
@@ -184,6 +194,68 @@ function App() {
               <TrendingUp size={18} /> Finance / Revenue
             </button>
           )}
+
+          <div className="pt-2 pb-1">
+             <div className="h-px bg-slate-800/80 mb-2"></div>
+             <span className="px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Growth & Support</span>
+          </div>
+
+          {canAccessTab('complaints') && (
+            <button
+              onClick={() => setActiveTab('complaints')}
+              className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                activeTab === 'complaints'
+                  ? 'bg-gradient-to-r from-rose-500/10 to-pink-500/5 border border-rose-500/20 text-rose-400'
+                  : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <AlertCircle size={18} /> Complaints
+            </button>
+          )}
+
+          {canAccessTab('support') && (
+            <button
+              onClick={() => setActiveTab('support')}
+              className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                activeTab === 'support'
+                  ? 'bg-gradient-to-r from-indigo-500/10 to-purple-500/5 border border-indigo-500/20 text-indigo-400'
+                  : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <LifeBuoy size={18} /> Support Hub
+            </button>
+          )}
+
+          {canAccessTab('coupons') && (
+            <button
+              onClick={() => setActiveTab('coupons')}
+              className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                activeTab === 'coupons'
+                  ? 'bg-gradient-to-r from-purple-500/10 to-pink-500/5 border border-purple-500/20 text-purple-400'
+                  : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <Tag size={18} /> Coupons
+            </button>
+          )}
+
+          {canAccessTab('promotions') && (
+            <button
+              onClick={() => setActiveTab('promotions')}
+              className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                activeTab === 'promotions'
+                  ? 'bg-gradient-to-r from-pink-500/10 to-rose-500/5 border border-pink-500/20 text-pink-400'
+                  : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <Megaphone size={18} /> Promotions
+            </button>
+          )}
+
+          <div className="pt-2 pb-1">
+             <div className="h-px bg-slate-800/80 mb-2"></div>
+             <span className="px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">System</span>
+          </div>
 
           {canAccessTab('settings') && (
             <button
@@ -310,6 +382,22 @@ function App() {
                 </span>
               </div>
             </div>
+          )}
+
+          {activeTab === 'complaints' && (
+            <ComplaintsPage adminRole={adminUser?.role || ''} />
+          )}
+
+          {activeTab === 'support' && (
+            <CustomerSupportPage adminRole={adminUser?.role || ''} />
+          )}
+
+          {activeTab === 'coupons' && (
+            <CouponsPage adminRole={adminUser?.role || ''} />
+          )}
+
+          {activeTab === 'promotions' && (
+            <PromotionsPage adminRole={adminUser?.role || ''} />
           )}
         </main>
       </div>

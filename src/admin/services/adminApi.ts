@@ -373,3 +373,233 @@ export async function fetchVehicleHistory(): Promise<Vehicle[]> {
   return handleResponse(response);
 }
 
+// ============================================================================
+// CUSTOMER SUPPORT MODULE
+// ============================================================================
+
+// --- Complaints ---
+export interface ComplaintReply {
+  id: number | string;
+  admin_name: string;
+  message: string;
+  created_at: string;
+}
+
+export interface Complaint {
+  id: number | string;
+  ticket_no: string;
+  user_id: number | string;
+  user_name: string;
+  driver_id: number | string | null;
+  driver_name: string | null;
+  category: string;
+  subject: string;
+  description: string;
+  status: 'OPEN' | 'ASSIGNED' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED';
+  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  assigned_to: string | null;
+  replies: ComplaintReply[];
+  created_at: string;
+}
+
+export async function fetchComplaints(search = '', status = 'ALL', priority = 'ALL', page = 1, limit = 10): Promise<{ complaints: Complaint[], total: number, pages: number }> {
+  const res = await fetch(`${API_BASE}/complaints?search=${encodeURIComponent(search)}&status=${status}&priority=${priority}&page=${page}&limit=${limit}`, { headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+export async function assignComplaint(id: number | string, assigned_to: string): Promise<{ message: string, complaint: Complaint }> {
+  const res = await fetch(`${API_BASE}/complaints/${id}/assign`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ assigned_to }) });
+  return handleResponse(res);
+}
+export async function updateComplaintStatus(id: number | string, status: string): Promise<{ message: string, complaint: Complaint }> {
+  const res = await fetch(`${API_BASE}/complaints/${id}/status`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify({ status }) });
+  return handleResponse(res);
+}
+export async function addComplaintReply(id: number | string, message: string): Promise<{ message: string, complaint: Complaint }> {
+  const res = await fetch(`${API_BASE}/complaints/${id}/reply`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ message }) });
+  return handleResponse(res);
+}
+export async function closeComplaint(id: number | string): Promise<{ message: string, complaint: Complaint }> {
+  const res = await fetch(`${API_BASE}/complaints/${id}/close`, { method: 'POST', headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+
+// --- Support Tickets ---
+export interface SupportTicket {
+  id: number | string;
+  ticket_no: string;
+  user_id: number | string;
+  user_name: string;
+  user_email: string;
+  category: string;
+  subject: string;
+  message: string;
+  status: 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED';
+  assigned_to: string | null;
+  created_at: string;
+}
+export async function fetchSupportTickets(search = '', status = 'ALL', category = 'ALL', page = 1, limit = 10): Promise<{ tickets: SupportTicket[], total: number, pages: number }> {
+  const res = await fetch(`${API_BASE}/support/tickets?search=${encodeURIComponent(search)}&status=${status}&category=${category}&page=${page}&limit=${limit}`, { headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+export async function updateSupportTicketStatus(id: number | string, status: string): Promise<{ message: string, ticket: SupportTicket }> {
+  const res = await fetch(`${API_BASE}/support/tickets/${id}/status`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify({ status }) });
+  return handleResponse(res);
+}
+
+// --- FAQs ---
+export interface Faq {
+  id: number | string;
+  question: string;
+  answer: string;
+  category: string;
+  is_published: boolean;
+  order: number;
+  created_at: string;
+}
+export async function fetchFaqs(search = '', category = 'ALL', is_published = 'ALL'): Promise<Faq[]> {
+  const res = await fetch(`${API_BASE}/support/faqs?search=${encodeURIComponent(search)}&category=${category}&is_published=${is_published}`, { headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+export async function createFaq(data: Partial<Faq>): Promise<Faq> {
+  const res = await fetch(`${API_BASE}/support/faqs`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
+  return handleResponse(res);
+}
+export async function updateFaq(id: number | string, data: Partial<Faq>): Promise<Faq> {
+  const res = await fetch(`${API_BASE}/support/faqs/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
+  return handleResponse(res);
+}
+export async function deleteFaq(id: number | string): Promise<{ message: string }> {
+  const res = await fetch(`${API_BASE}/support/faqs/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+
+// --- Notifications ---
+export interface Notification {
+  id: number | string;
+  title: string;
+  message: string;
+  type: string;
+  is_read: boolean;
+  target: string;
+  created_at: string;
+}
+export async function fetchNotifications(): Promise<Notification[]> {
+  const res = await fetch(`${API_BASE}/support/notifications`, { headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+export async function createNotification(data: Partial<Notification>): Promise<Notification> {
+  const res = await fetch(`${API_BASE}/support/notifications`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
+  return handleResponse(res);
+}
+export async function markNotificationRead(id: number | string): Promise<{ message: string, notification: Notification }> {
+  const res = await fetch(`${API_BASE}/support/notifications/${id}/read`, { method: 'PUT', headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+
+// --- Coupons ---
+export interface Coupon {
+  id: number | string;
+  code: string;
+  type: 'PERCENTAGE' | 'FIXED';
+  discount_value: number;
+  min_order_value: number;
+  max_discount: number;
+  usage_limit: number;
+  used_count: number;
+  is_active: boolean;
+  is_expired: boolean;
+  valid_from: string;
+  valid_until: string;
+  description: string;
+  created_at: string;
+}
+export async function fetchCoupons(search = '', status = 'ALL', type = 'ALL', page = 1, limit = 10): Promise<{ coupons: Coupon[], total: number, pages: number }> {
+  const res = await fetch(`${API_BASE}/coupons?search=${encodeURIComponent(search)}&status=${status}&type=${type}&page=${page}&limit=${limit}`, { headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+export async function createCoupon(data: Partial<Coupon>): Promise<Coupon> {
+  const res = await fetch(`${API_BASE}/coupons`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
+  return handleResponse(res);
+}
+export async function updateCoupon(id: number | string, data: Partial<Coupon>): Promise<Coupon> {
+  const res = await fetch(`${API_BASE}/coupons/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
+  return handleResponse(res);
+}
+export async function deleteCoupon(id: number | string): Promise<{ message: string }> {
+  const res = await fetch(`${API_BASE}/coupons/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+export async function activateCoupon(id: number | string): Promise<{ message: string, coupon: Coupon }> {
+  const res = await fetch(`${API_BASE}/coupons/${id}/activate`, { method: 'POST', headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+export async function expireCoupon(id: number | string): Promise<{ message: string, coupon: Coupon }> {
+  const res = await fetch(`${API_BASE}/coupons/${id}/expire`, { method: 'POST', headers: getAuthHeaders() });
+  return handleResponse(res);
+}
+
+// --- Promotions ---
+export interface Banner {
+  id: number | string;
+  title: string;
+  subtitle: string;
+  image_url: string;
+  link_url: string;
+  is_active: boolean;
+  position: string;
+  created_at: string;
+}
+export interface Campaign {
+  id: number | string;
+  name: string;
+  description: string;
+  budget: number;
+  spent: number;
+  target_audience: string;
+  status: string;
+  start_date: string;
+  end_date: string;
+  impressions: number;
+  conversions: number;
+  created_at: string;
+}
+export interface PushNotification {
+  id: number | string;
+  title: string;
+  body: string;
+  target: string;
+  status: string;
+  sent_count: number;
+  created_at: string;
+}
+export interface Offer {
+  id: number | string;
+  title: string;
+  description: string;
+  discount_type: string;
+  discount_value: number;
+  max_discount: number | null;
+  applicable_to: string;
+  is_active: boolean;
+  valid_until: string;
+  created_at: string;
+}
+export async function fetchBanners(): Promise<Banner[]> { return handleResponse(await fetch(`${API_BASE}/promotions/banners`, { headers: getAuthHeaders() })); }
+export async function createBanner(data: Partial<Banner>): Promise<Banner> { return handleResponse(await fetch(`${API_BASE}/promotions/banners`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) })); }
+export async function updateBanner(id: number | string, data: Partial<Banner>): Promise<Banner> { return handleResponse(await fetch(`${API_BASE}/promotions/banners/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) })); }
+export async function deleteBanner(id: number | string): Promise<{ message: string }> { return handleResponse(await fetch(`${API_BASE}/promotions/banners/${id}`, { method: 'DELETE', headers: getAuthHeaders() })); }
+
+export async function fetchCampaigns(): Promise<Campaign[]> { return handleResponse(await fetch(`${API_BASE}/promotions/campaigns`, { headers: getAuthHeaders() })); }
+export async function createCampaign(data: Partial<Campaign>): Promise<Campaign> { return handleResponse(await fetch(`${API_BASE}/promotions/campaigns`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) })); }
+export async function updateCampaign(id: number | string, data: Partial<Campaign>): Promise<Campaign> { return handleResponse(await fetch(`${API_BASE}/promotions/campaigns/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) })); }
+export async function deleteCampaign(id: number | string): Promise<{ message: string }> { return handleResponse(await fetch(`${API_BASE}/promotions/campaigns/${id}`, { method: 'DELETE', headers: getAuthHeaders() })); }
+
+export async function fetchPushNotifications(): Promise<PushNotification[]> { return handleResponse(await fetch(`${API_BASE}/promotions/push-notifications`, { headers: getAuthHeaders() })); }
+export async function createPushNotification(data: Partial<PushNotification>): Promise<PushNotification> { return handleResponse(await fetch(`${API_BASE}/promotions/push-notifications`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) })); }
+export async function deletePushNotification(id: number | string): Promise<{ message: string }> { return handleResponse(await fetch(`${API_BASE}/promotions/push-notifications/${id}`, { method: 'DELETE', headers: getAuthHeaders() })); }
+
+export async function fetchOffers(): Promise<Offer[]> { return handleResponse(await fetch(`${API_BASE}/promotions/offers`, { headers: getAuthHeaders() })); }
+export async function createOffer(data: Partial<Offer>): Promise<Offer> { return handleResponse(await fetch(`${API_BASE}/promotions/offers`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) })); }
+export async function updateOffer(id: number | string, data: Partial<Offer>): Promise<Offer> { return handleResponse(await fetch(`${API_BASE}/promotions/offers/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) })); }
+export async function deleteOffer(id: number | string): Promise<{ message: string }> { return handleResponse(await fetch(`${API_BASE}/promotions/offers/${id}`, { method: 'DELETE', headers: getAuthHeaders() })); }
+

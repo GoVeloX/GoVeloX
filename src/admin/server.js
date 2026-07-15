@@ -32,7 +32,45 @@ import {
     updateDriverStatus,
     fetchVehicles,
     approveVehicle,
-    rejectVehicle
+    rejectVehicle,
+    // Customer Support Module
+    fetchComplaints,
+    findComplaintById,
+    assignComplaint,
+    updateComplaintStatus,
+    addComplaintReply,
+    closeComplaint,
+    fetchSupportTickets,
+    findSupportTicketById,
+    updateSupportTicketStatus,
+    fetchFaqs,
+    createFaq,
+    updateFaq,
+    deleteFaq,
+    fetchNotifications,
+    createNotification,
+    markNotificationRead,
+    fetchCoupons,
+    createCoupon,
+    updateCoupon,
+    deleteCoupon,
+    activateCoupon,
+    expireCoupon,
+    fetchBanners,
+    createBanner,
+    updateBanner,
+    deleteBanner,
+    fetchCampaigns,
+    createCampaign,
+    updateCampaign,
+    deleteCampaign,
+    fetchPushNotifications,
+    createPushNotification,
+    deletePushNotification,
+    fetchOffers,
+    createOffer,
+    updateOffer,
+    deleteOffer
 } from './database/db.js';
 
 import {
@@ -883,6 +921,376 @@ app.get('/api/admin/vehicles/history', authenticateToken, async (req, res) => {
     }
 });
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  CUSTOMER SUPPORT MODULE — API ROUTES
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ─── COMPLAINTS ──────────────────────────────────────────────────────────────
+
+app.get('/api/admin/complaints', authenticateToken, async (req, res) => {
+    const { search = '', status = 'ALL', priority = 'ALL', page = 1, limit = 10 } = req.query;
+    try {
+        const data = await fetchComplaints(search, status, priority, Number(page), Number(limit));
+        return res.json(data);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch complaints.' });
+    }
+});
+
+app.get('/api/admin/complaints/:id', authenticateToken, async (req, res) => {
+    try {
+        const complaint = await findComplaintById(req.params.id);
+        if (!complaint) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Complaint not found.' });
+        return res.json(complaint);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch complaint.' });
+    }
+});
+
+app.post('/api/admin/complaints/:id/assign', authenticateToken, async (req, res) => {
+    const { assigned_to } = req.body;
+    if (!assigned_to) return res.status(400).json({ error_code: 'VAL_ERR', message: 'assigned_to is required.' });
+    try {
+        const complaint = await assignComplaint(req.params.id, assigned_to);
+        if (!complaint) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Complaint not found.' });
+        await createAuditLog(req.admin.id, req.admin.email, 'COMPLAINT_ASSIGNED', `Complaint ${complaint.ticket_no} assigned to ${assigned_to}`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.json({ message: 'Complaint assigned.', complaint });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to assign complaint.' });
+    }
+});
+
+app.put('/api/admin/complaints/:id/status', authenticateToken, async (req, res) => {
+    const { status } = req.body;
+    const validStatuses = ['OPEN', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'];
+    if (!status || !validStatuses.includes(status)) return res.status(400).json({ error_code: 'VAL_ERR', message: `status must be one of: ${validStatuses.join(', ')}` });
+    try {
+        const complaint = await updateComplaintStatus(req.params.id, status);
+        if (!complaint) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Complaint not found.' });
+        await createAuditLog(req.admin.id, req.admin.email, 'COMPLAINT_STATUS_UPDATED', `Complaint ${complaint.ticket_no} status changed to ${status}`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.json({ message: 'Status updated.', complaint });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update complaint status.' });
+    }
+});
+
+app.post('/api/admin/complaints/:id/reply', authenticateToken, async (req, res) => {
+    const { message } = req.body;
+    if (!message || !message.trim()) return res.status(400).json({ error_code: 'VAL_ERR', message: 'Reply message is required.' });
+    try {
+        const admin_name = `${req.admin.first_name || ''} ${req.admin.last_name || ''}`.trim() || req.admin.email;
+        const complaint = await addComplaintReply(req.params.id, admin_name, message.trim());
+        if (!complaint) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Complaint not found.' });
+        return res.json({ message: 'Reply added.', complaint });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to add reply.' });
+    }
+});
+
+app.post('/api/admin/complaints/:id/close', authenticateToken, async (req, res) => {
+    try {
+        const complaint = await closeComplaint(req.params.id);
+        if (!complaint) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Complaint not found.' });
+        await createAuditLog(req.admin.id, req.admin.email, 'COMPLAINT_CLOSED', `Complaint ${complaint.ticket_no} closed.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.json({ message: 'Complaint closed.', complaint });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to close complaint.' });
+    }
+});
+
+// ─── SUPPORT TICKETS ──────────────────────────────────────────────────────────
+
+app.get('/api/admin/support/tickets', authenticateToken, async (req, res) => {
+    const { search = '', status = 'ALL', category = 'ALL', page = 1, limit = 10 } = req.query;
+    try {
+        const data = await fetchSupportTickets(search, status, category, Number(page), Number(limit));
+        return res.json(data);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch support tickets.' });
+    }
+});
+
+app.get('/api/admin/support/tickets/:id', authenticateToken, async (req, res) => {
+    try {
+        const ticket = await findSupportTicketById(req.params.id);
+        if (!ticket) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Ticket not found.' });
+        return res.json(ticket);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch ticket.' });
+    }
+});
+
+app.put('/api/admin/support/tickets/:id/status', authenticateToken, async (req, res) => {
+    const { status } = req.body;
+    const valid = ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'];
+    if (!status || !valid.includes(status)) return res.status(400).json({ error_code: 'VAL_ERR', message: `status must be one of: ${valid.join(', ')}` });
+    try {
+        const ticket = await updateSupportTicketStatus(req.params.id, status);
+        if (!ticket) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Ticket not found.' });
+        return res.json({ message: 'Ticket status updated.', ticket });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update ticket.' });
+    }
+});
+
+// ─── FAQs ──────────────────────────────────────────────────────────────────────
+
+app.get('/api/admin/support/faqs', authenticateToken, async (req, res) => {
+    const { search = '', category = 'ALL', is_published = 'ALL' } = req.query;
+    try {
+        const faqs = await fetchFaqs(search, category, is_published);
+        return res.json(faqs);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch FAQs.' });
+    }
+});
+
+app.post('/api/admin/support/faqs', authenticateToken, async (req, res) => {
+    const { question, answer, category, is_published } = req.body;
+    if (!question || !answer || !category) return res.status(400).json({ error_code: 'VAL_ERR', message: 'question, answer, and category are required.' });
+    try {
+        const faq = await createFaq({ question: question.trim(), answer: answer.trim(), category, is_published: is_published ?? true });
+        await createAuditLog(req.admin.id, req.admin.email, 'FAQ_CREATED', `FAQ created: "${question.substring(0, 50)}..."`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.status(201).json(faq);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to create FAQ.' });
+    }
+});
+
+app.put('/api/admin/support/faqs/:id', authenticateToken, async (req, res) => {
+    try {
+        const faq = await updateFaq(req.params.id, req.body);
+        if (!faq) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'FAQ not found.' });
+        return res.json(faq);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update FAQ.' });
+    }
+});
+
+app.delete('/api/admin/support/faqs/:id', authenticateToken, async (req, res) => {
+    try {
+        const removed = await deleteFaq(req.params.id);
+        if (!removed) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'FAQ not found.' });
+        await createAuditLog(req.admin.id, req.admin.email, 'FAQ_DELETED', `FAQ deleted: ID ${req.params.id}`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.json({ message: 'FAQ deleted.' });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete FAQ.' });
+    }
+});
+
+// ─── NOTIFICATIONS ────────────────────────────────────────────────────────────
+
+app.get('/api/admin/support/notifications', authenticateToken, async (req, res) => {
+    try {
+        const notifications = await fetchNotifications();
+        return res.json(notifications);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch notifications.' });
+    }
+});
+
+app.post('/api/admin/support/notifications', authenticateToken, async (req, res) => {
+    const { title, message, type, target } = req.body;
+    if (!title || !message) return res.status(400).json({ error_code: 'VAL_ERR', message: 'title and message are required.' });
+    try {
+        const notification = await createNotification({ title, message, type: type || 'INFO', target: target || 'ALL', user_id: null });
+        return res.status(201).json(notification);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to create notification.' });
+    }
+});
+
+app.put('/api/admin/support/notifications/:id/read', authenticateToken, async (req, res) => {
+    try {
+        const notification = await markNotificationRead(req.params.id);
+        if (!notification) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Notification not found.' });
+        return res.json({ message: 'Marked as read.', notification });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to mark notification.' });
+    }
+});
+
+// ─── COUPONS ──────────────────────────────────────────────────────────────────
+
+app.get('/api/admin/coupons', authenticateToken, async (req, res) => {
+    const { search = '', status = 'ALL', type = 'ALL', page = 1, limit = 10 } = req.query;
+    try {
+        const data = await fetchCoupons(search, status, type, Number(page), Number(limit));
+        return res.json(data);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch coupons.' });
+    }
+});
+
+app.post('/api/admin/coupons', authenticateToken, async (req, res) => {
+    const { code, type, discount_value, min_order_value, max_discount, usage_limit, valid_from, valid_until, description } = req.body;
+    if (!code || !type || discount_value === undefined || !usage_limit || !valid_from || !valid_until) {
+        return res.status(400).json({ error_code: 'VAL_ERR', message: 'code, type, discount_value, usage_limit, valid_from, valid_until are required.' });
+    }
+    if (!['PERCENTAGE', 'FIXED'].includes(type)) {
+        return res.status(400).json({ error_code: 'VAL_ERR', message: 'type must be PERCENTAGE or FIXED.' });
+    }
+    try {
+        const coupon = await createCoupon({ code, type, discount_value: Number(discount_value), min_order_value: Number(min_order_value || 0), max_discount: Number(max_discount || discount_value), usage_limit: Number(usage_limit), valid_from, valid_until, description });
+        await createAuditLog(req.admin.id, req.admin.email, 'COUPON_CREATED', `Coupon ${coupon.code} created with ${type === 'PERCENTAGE' ? discount_value + '%' : 'LKR ' + discount_value} discount.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.status(201).json(coupon);
+    } catch (err) {
+        if (err.message === 'Coupon code already exists.') return res.status(409).json({ error_code: 'CONFLICT', message: err.message });
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to create coupon.' });
+    }
+});
+
+app.put('/api/admin/coupons/:id', authenticateToken, async (req, res) => {
+    try {
+        const coupon = await updateCoupon(req.params.id, req.body);
+        if (!coupon) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Coupon not found.' });
+        return res.json(coupon);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update coupon.' });
+    }
+});
+
+app.delete('/api/admin/coupons/:id', authenticateToken, async (req, res) => {
+    try {
+        const removed = await deleteCoupon(req.params.id);
+        if (!removed) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Coupon not found.' });
+        await createAuditLog(req.admin.id, req.admin.email, 'COUPON_DELETED', `Coupon ${removed.code} deleted.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.json({ message: 'Coupon deleted.' });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete coupon.' });
+    }
+});
+
+app.post('/api/admin/coupons/:id/activate', authenticateToken, async (req, res) => {
+    try {
+        const coupon = await activateCoupon(req.params.id);
+        if (!coupon) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Coupon not found.' });
+        return res.json({ message: 'Coupon activated.', coupon });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to activate coupon.' });
+    }
+});
+
+app.post('/api/admin/coupons/:id/expire', authenticateToken, async (req, res) => {
+    try {
+        const coupon = await expireCoupon(req.params.id);
+        if (!coupon) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Coupon not found.' });
+        await createAuditLog(req.admin.id, req.admin.email, 'COUPON_EXPIRED', `Coupon ${coupon.code} manually expired.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.json({ message: 'Coupon expired.', coupon });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to expire coupon.' });
+    }
+});
+
+// ─── PROMOTIONS ───────────────────────────────────────────────────────────────
+
+// Banners
+app.get('/api/admin/promotions/banners', authenticateToken, async (req, res) => {
+    try { return res.json(await fetchBanners()); } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch banners.' }); }
+});
+app.post('/api/admin/promotions/banners', authenticateToken, async (req, res) => {
+    const { title, subtitle, image_url, link_url, position } = req.body;
+    if (!title || !image_url) return res.status(400).json({ error_code: 'VAL_ERR', message: 'title and image_url are required.' });
+    try {
+        const banner = await createBanner({ title, subtitle: subtitle || '', image_url, link_url: link_url || '', position: position || 'HOME_TOP' });
+        await createAuditLog(req.admin.id, req.admin.email, 'BANNER_CREATED', `Banner "${title}" created.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.status(201).json(banner);
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to create banner.' }); }
+});
+app.put('/api/admin/promotions/banners/:id', authenticateToken, async (req, res) => {
+    try {
+        const banner = await updateBanner(req.params.id, req.body);
+        if (!banner) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Banner not found.' });
+        return res.json(banner);
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update banner.' }); }
+});
+app.delete('/api/admin/promotions/banners/:id', authenticateToken, async (req, res) => {
+    try {
+        const r = await deleteBanner(req.params.id);
+        if (!r) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Banner not found.' });
+        return res.json({ message: 'Banner deleted.' });
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete banner.' }); }
+});
+
+// Campaigns
+app.get('/api/admin/promotions/campaigns', authenticateToken, async (req, res) => {
+    try { return res.json(await fetchCampaigns()); } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch campaigns.' }); }
+});
+app.post('/api/admin/promotions/campaigns', authenticateToken, async (req, res) => {
+    const { name, description, budget, target_audience, status, start_date, end_date } = req.body;
+    if (!name || !budget || !start_date || !end_date) return res.status(400).json({ error_code: 'VAL_ERR', message: 'name, budget, start_date, end_date are required.' });
+    try {
+        const campaign = await createCampaign({ name, description: description || '', budget: Number(budget), target_audience: target_audience || 'All Users', status: status || 'DRAFT', start_date, end_date });
+        await createAuditLog(req.admin.id, req.admin.email, 'CAMPAIGN_CREATED', `Campaign "${name}" created.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.status(201).json(campaign);
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to create campaign.' }); }
+});
+app.put('/api/admin/promotions/campaigns/:id', authenticateToken, async (req, res) => {
+    try {
+        const campaign = await updateCampaign(req.params.id, req.body);
+        if (!campaign) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Campaign not found.' });
+        return res.json(campaign);
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update campaign.' }); }
+});
+app.delete('/api/admin/promotions/campaigns/:id', authenticateToken, async (req, res) => {
+    try {
+        const r = await deleteCampaign(req.params.id);
+        if (!r) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Campaign not found.' });
+        return res.json({ message: 'Campaign deleted.' });
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete campaign.' }); }
+});
+
+// Push Notifications
+app.get('/api/admin/promotions/push-notifications', authenticateToken, async (req, res) => {
+    try { return res.json(await fetchPushNotifications()); } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch push notifications.' }); }
+});
+app.post('/api/admin/promotions/push-notifications', authenticateToken, async (req, res) => {
+    const { title, body, target } = req.body;
+    if (!title || !body || !target) return res.status(400).json({ error_code: 'VAL_ERR', message: 'title, body, and target are required.' });
+    try {
+        const notif = await createPushNotification({ title, body, target });
+        await createAuditLog(req.admin.id, req.admin.email, 'PUSH_NOTIFICATION_SENT', `Push notification "${title}" sent to ${target}.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.status(201).json(notif);
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to send push notification.' }); }
+});
+app.delete('/api/admin/promotions/push-notifications/:id', authenticateToken, async (req, res) => {
+    try {
+        const r = await deletePushNotification(req.params.id);
+        if (!r) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Push notification not found.' });
+        return res.json({ message: 'Push notification deleted.' });
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete push notification.' }); }
+});
+
+// Promotional Offers
+app.get('/api/admin/promotions/offers', authenticateToken, async (req, res) => {
+    try { return res.json(await fetchOffers()); } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch offers.' }); }
+});
+app.post('/api/admin/promotions/offers', authenticateToken, async (req, res) => {
+    const { title, description, discount_type, discount_value, max_discount, applicable_to, valid_until } = req.body;
+    if (!title || !discount_type || discount_value === undefined || !applicable_to || !valid_until) {
+        return res.status(400).json({ error_code: 'VAL_ERR', message: 'title, discount_type, discount_value, applicable_to, valid_until are required.' });
+    }
+    try {
+        const offer = await createOffer({ title, description: description || '', discount_type, discount_value: Number(discount_value), max_discount: max_discount ? Number(max_discount) : null, applicable_to, is_active: true, valid_until });
+        await createAuditLog(req.admin.id, req.admin.email, 'OFFER_CREATED', `Promotional offer "${title}" created.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.status(201).json(offer);
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to create offer.' }); }
+});
+app.put('/api/admin/promotions/offers/:id', authenticateToken, async (req, res) => {
+    try {
+        const offer = await updateOffer(req.params.id, req.body);
+        if (!offer) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Offer not found.' });
+        return res.json(offer);
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update offer.' }); }
+});
+app.delete('/api/admin/promotions/offers/:id', authenticateToken, async (req, res) => {
+    try {
+        const r = await deleteOffer(req.params.id);
+        if (!r) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Offer not found.' });
+        return res.json({ message: 'Offer deleted.' });
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete offer.' }); }
+});
 
 // Start server
 app.listen(PORT, async () => {
