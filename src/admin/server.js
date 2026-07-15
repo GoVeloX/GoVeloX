@@ -20,7 +20,19 @@ import {
     fetchAdmins,
     updateAdminRole,
     deleteAdmin,
-    fetchDashboardStats
+    fetchDashboardStats,
+    fetchPassengers,
+    findPassengerById,
+    updatePassenger,
+    suspendPassenger,
+    deletePassenger,
+    fetchDrivers,
+    findDriverById,
+    verifyDriver,
+    updateDriverStatus,
+    fetchVehicles,
+    approveVehicle,
+    rejectVehicle
 } from './database/db.js';
 
 import {
@@ -570,6 +582,307 @@ app.delete('/api/admin/accounts/:id', authenticateToken, requireRole([ROLES.SUPE
         return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete account.' });
     }
 });
+
+// ==========================================
+// USER (PASSENGER) MANAGEMENT ENDPOINTS
+// ==========================================
+
+app.get('/api/admin/users', authenticateToken, async (req, res) => {
+    try {
+        const search = req.query.search || '';
+        const status = req.query.status || 'ALL';
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+
+        const result = await fetchPassengers(search, status, page, limit);
+        return res.json(result);
+    } catch (err) {
+        console.error('Fetch users error:', err);
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to retrieve passenger records.' });
+    }
+});
+
+app.get('/api/admin/users/:id', authenticateToken, async (req, res) => {
+    try {
+        const user = await findPassengerById(req.params.id);
+        if (!user) {
+            return res.status(404).json({ error_code: 'USER_ERR_001', message: 'Passenger not found.' });
+        }
+        return res.json(user);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to retrieve passenger profile.' });
+    }
+});
+
+app.put('/api/admin/users/:id', authenticateToken, async (req, res) => {
+    // Read-only admin check
+    if (req.admin.role === ROLES.READ_ONLY_ADMIN) {
+        return res.status(403).json({ error_code: 'RBAC_ERR_003', message: 'Forbidden. Read-only Admin cannot modify records.' });
+    }
+
+    const { first_name, last_name, email, phone_number } = req.body;
+    if (!first_name || !last_name || !email || !phone_number) {
+        return res.status(400).json({ error_code: 'VAL_ERR_007', message: 'All profile parameters are required.' });
+    }
+
+    try {
+        const updated = await updatePassenger(req.params.id, { first_name, last_name, email, phone_number });
+        if (!updated) {
+            return res.status(404).json({ error_code: 'USER_ERR_001', message: 'Passenger not found.' });
+        }
+
+        await createAuditLog(
+            req.admin.id,
+            req.admin.email,
+            'USER_UPDATE',
+            `Updated profile for passenger ${email} (${first_name} ${last_name})`,
+            req.ip || '127.0.0.1',
+            req.headers['user-agent'] || 'Unknown'
+        );
+
+        return res.json(updated);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update passenger record.' });
+    }
+});
+
+app.post('/api/admin/users/:id/suspend', authenticateToken, async (req, res) => {
+    if (req.admin.role === ROLES.READ_ONLY_ADMIN) {
+        return res.status(403).json({ error_code: 'RBAC_ERR_003', message: 'Forbidden. Read-only Admin cannot suspend accounts.' });
+    }
+
+    try {
+        const updated = await suspendPassenger(req.params.id);
+        if (!updated) {
+            return res.status(404).json({ error_code: 'USER_ERR_001', message: 'Passenger not found.' });
+        }
+
+        const actionText = updated.status === 'SUSPENDED' ? 'SUSPEND' : 'UNSUSPEND';
+
+        await createAuditLog(
+            req.admin.id,
+            req.admin.email,
+            `USER_${actionText}`,
+            `${actionText === 'SUSPEND' ? 'Suspended' : 'Unsuspended'} passenger account ${updated.email}`,
+            req.ip || '127.0.0.1',
+            req.headers['user-agent'] || 'Unknown'
+        );
+
+        return res.json(updated);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to alter suspension status.' });
+    }
+});
+
+app.delete('/api/admin/users/:id', authenticateToken, async (req, res) => {
+    if (req.admin.role === ROLES.READ_ONLY_ADMIN) {
+        return res.status(403).json({ error_code: 'RBAC_ERR_003', message: 'Forbidden. Read-only Admin cannot delete accounts.' });
+    }
+
+    try {
+        const deleted = await deletePassenger(req.params.id);
+        if (!deleted) {
+            return res.status(404).json({ error_code: 'USER_ERR_001', message: 'Passenger not found.' });
+        }
+
+        await createAuditLog(
+            req.admin.id,
+            req.admin.email,
+            'USER_DELETION',
+            `Soft deleted passenger account ${deleted.email}`,
+            req.ip || '127.0.0.1',
+            req.headers['user-agent'] || 'Unknown'
+        );
+
+        return res.json({ message: 'Passenger record soft-deleted successfully.' });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete passenger.' });
+    }
+});
+
+
+// ==========================================
+// DRIVER MANAGEMENT ENDPOINTS
+// ==========================================
+
+app.get('/api/admin/drivers', authenticateToken, async (req, res) => {
+    try {
+        const search = req.query.search || '';
+        const onlineStatus = req.query.online_status || 'ALL';
+        const verificationStatus = req.query.verification_status || 'ALL';
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+
+        const result = await fetchDrivers(search, onlineStatus, verificationStatus, page, limit);
+        return res.json(result);
+    } catch (err) {
+        console.error('Fetch drivers error:', err);
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to retrieve driver records.' });
+    }
+});
+
+app.get('/api/admin/drivers/:id', authenticateToken, async (req, res) => {
+    try {
+        const driver = await findDriverById(req.params.id);
+        if (!driver) {
+            return res.status(404).json({ error_code: 'USER_ERR_002', message: 'Driver not found.' });
+        }
+        return res.json(driver);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to retrieve driver profile.' });
+    }
+});
+
+app.post('/api/admin/drivers/:id/verify', authenticateToken, async (req, res) => {
+    if (req.admin.role === ROLES.READ_ONLY_ADMIN) {
+        return res.status(403).json({ error_code: 'RBAC_ERR_003', message: 'Forbidden. Read-only Admin cannot verify drivers.' });
+    }
+
+    const { status } = req.body; // 'APPROVED' or 'REJECTED'
+    if (!status || !['APPROVED', 'REJECTED'].includes(status)) {
+        return res.status(400).json({ error_code: 'VAL_ERR_009', message: 'A valid verification status is required.' });
+    }
+
+    try {
+        const verified = await verifyDriver(req.params.id, status);
+        if (!verified) {
+            return res.status(404).json({ error_code: 'USER_ERR_002', message: 'Driver profile not found.' });
+        }
+
+        await createAuditLog(
+            req.admin.id,
+            req.admin.email,
+            'DRIVER_VERIFICATION',
+            `Set verification status for driver ID ${req.params.id} to: ${status}`,
+            req.ip || '127.0.0.1',
+            req.headers['user-agent'] || 'Unknown'
+        );
+
+        return res.json({ message: `Driver verification status set to ${status}.` });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to submit verification status.' });
+    }
+});
+
+app.post('/api/admin/drivers/:id/status', authenticateToken, async (req, res) => {
+    if (req.admin.role === ROLES.READ_ONLY_ADMIN) {
+        return res.status(403).json({ error_code: 'RBAC_ERR_003', message: 'Forbidden. Read-only Admin cannot modify driver status.' });
+    }
+
+    const { status } = req.body; // 'SUSPENDED' or 'BLOCKED' or 'APPROVED' (Unblock)
+    if (!status || !['APPROVED', 'SUSPENDED', 'BLOCKED'].includes(status)) {
+        return res.status(400).json({ error_code: 'VAL_ERR_009', message: 'A valid status is required.' });
+    }
+
+    try {
+        const updated = await updateDriverStatus(req.params.id, status);
+        if (!updated) {
+            return res.status(404).json({ error_code: 'USER_ERR_002', message: 'Driver profile not found.' });
+        }
+
+        await createAuditLog(
+            req.admin.id,
+            req.admin.email,
+            `DRIVER_${status}`,
+            `Set status for driver ID ${req.params.id} to: ${status}`,
+            req.ip || '127.0.0.1',
+            req.headers['user-agent'] || 'Unknown'
+        );
+
+        return res.json({ message: `Driver status updated to ${status}.` });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to update driver status.' });
+    }
+});
+
+
+// ==========================================
+// VEHICLE VETTING & APPROVAL ENDPOINTS
+// ==========================================
+
+app.get('/api/admin/vehicles', authenticateToken, async (req, res) => {
+    try {
+        const status = req.query.status || 'ALL';
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+
+        const result = await fetchVehicles(status, page, limit);
+        return res.json(result);
+    } catch (err) {
+        console.error('Fetch vehicles error:', err);
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to retrieve vehicle records.' });
+    }
+});
+
+app.post('/api/admin/vehicles/:id/approve', authenticateToken, async (req, res) => {
+    if (req.admin.role === ROLES.READ_ONLY_ADMIN) {
+        return res.status(403).json({ error_code: 'RBAC_ERR_003', message: 'Forbidden. Read-only Admin cannot approve vehicles.' });
+    }
+
+    try {
+        const approved = await approveVehicle(req.params.id);
+        if (!approved) {
+            return res.status(404).json({ error_code: 'USER_ERR_003', message: 'Vehicle not found.' });
+        }
+
+        await createAuditLog(
+            req.admin.id,
+            req.admin.email,
+            'VEHICLE_APPROVAL',
+            `Approved vehicle plate: ${approved.license_plate} for driver ID ${approved.driver_id}`,
+            req.ip || '127.0.0.1',
+            req.headers['user-agent'] || 'Unknown'
+        );
+
+        return res.json({ message: 'Vehicle approved and active on platform.' });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to approve vehicle.' });
+    }
+});
+
+app.post('/api/admin/vehicles/:id/reject', authenticateToken, async (req, res) => {
+    if (req.admin.role === ROLES.READ_ONLY_ADMIN) {
+        return res.status(403).json({ error_code: 'RBAC_ERR_003', message: 'Forbidden. Read-only Admin cannot reject vehicles.' });
+    }
+
+    const { reason } = req.body;
+    if (!reason) {
+        return res.status(400).json({ error_code: 'VAL_ERR_011', message: 'A rejection reason explanation is required.' });
+    }
+
+    try {
+        const rejected = await rejectVehicle(req.params.id, reason);
+        if (!rejected) {
+            return res.status(404).json({ error_code: 'USER_ERR_003', message: 'Vehicle not found.' });
+        }
+
+        await createAuditLog(
+            req.admin.id,
+            req.admin.email,
+            'VEHICLE_REJECTION',
+            `Rejected vehicle plate: ${rejected.license_plate} for driver ID ${rejected.driver_id}. Reason: ${reason}`,
+            req.ip || '127.0.0.1',
+            req.headers['user-agent'] || 'Unknown'
+        );
+
+        return res.json({ message: 'Vehicle rejected.' });
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to reject vehicle.' });
+    }
+});
+
+app.get('/api/admin/vehicles/history', authenticateToken, async (req, res) => {
+    try {
+        // Fetches all approved/rejected vehicles as history
+        const approved = await fetchVehicles('APPROVED', 1, 100);
+        const rejected = await fetchVehicles('REJECTED', 1, 100);
+        const list = [...approved.vehicles, ...rejected.vehicles].sort((a, b) => b.id - a.id);
+        return res.json(list);
+    } catch (err) {
+        return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to retrieve approval logs.' });
+    }
+});
+
 
 // Start server
 app.listen(PORT, async () => {

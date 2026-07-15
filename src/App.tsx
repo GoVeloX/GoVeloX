@@ -3,6 +3,10 @@ import { LayoutDashboard, Shield, Users, Compass, ShieldAlert, UsersRound, LogOu
 import AdminLogin from './admin/pages/AdminLogin.tsx';
 import Dashboard from './admin/pages/Dashboard.tsx';
 import SettingsPage from './admin/pages/Settings.tsx';
+import UsersPage from './admin/pages/Users.tsx';
+import DriversPage from './admin/pages/Drivers.tsx';
+import VehiclesPage from './admin/pages/Vehicles.tsx';
+
 import { refreshAccessToken } from './admin/services/adminApi.ts';
 
 type PageTab = 'dashboard' | 'settings' | 'users' | 'drivers' | 'vehicles' | 'finance';
@@ -100,57 +104,7 @@ function App() {
     setActiveTab('dashboard');
   }
 
-  // Render dummy table views for connected models to demonstrate access roles
-  const renderGeneralTable = (title: string, headers: string[], rows: any[]) => {
-    const isReadOnly = adminUser?.role === 'Read-only Admin';
-    return (
-      <div className="bg-[#101726]/60 border border-slate-800 rounded-2xl p-6 backdrop-blur-md">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Users size={20} className="text-sky-400" /> {title} Management
-          </h2>
-          <div className="flex items-center gap-2">
-            <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded ${isReadOnly ? 'bg-amber-500/10 text-amber-400 border border-amber-500/25' : 'bg-green-500/10 text-green-400 border border-green-500/25'}`}>
-              {isReadOnly ? 'Read Only' : 'Write Access'}
-            </span>
-            {!isReadOnly && (
-              <button 
-                onClick={() => alert(`Creating new entry in ${title}...`)}
-                className="bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold py-2 px-4 rounded-xl transition-all cursor-pointer shadow-lg shadow-sky-500/10"
-              >
-                Add {title.slice(0, -1)}
-              </button>
-            )}
-          </div>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm text-slate-300">
-            <thead className="bg-slate-900/60 text-slate-400 text-xs font-bold uppercase tracking-wider">
-              <tr>
-                {headers.map((h, i) => <th key={i} className="p-4 border-b border-slate-800">{h}</th>)}
-                {!isReadOnly && <th className="p-4 border-b border-slate-800">Actions</th>}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-850">
-              {rows.map((row, index) => (
-                <tr key={index} className="hover:bg-slate-900/30 transition-colors">
-                  {Object.values(row).map((val: any, cellIndex) => (
-                    <td key={cellIndex} className="p-4">{val}</td>
-                  ))}
-                  {!isReadOnly && (
-                    <td className="p-4 flex gap-2">
-                      <button className="text-sky-400 hover:underline text-xs" onClick={() => alert('Editing item...')}>Edit</button>
-                      <button className="text-red-400 hover:underline text-xs" onClick={() => alert('Deleting item...')}>Delete</button>
-                    </td>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    );
-  };
+  /* renderGeneralTable removed in favor of dedicated pages */
 
   return (
     <div className="min-h-screen bg-[#070a13] text-slate-100 flex flex-col md:flex-row font-sans">
@@ -318,34 +272,16 @@ function App() {
             />
           )}
 
-          {activeTab === 'users' && renderGeneralTable(
-            'Passenger', 
-            ['User ID', 'First Name', 'Last Name', 'Email', 'Active Rides', 'Ratings'],
-            [
-              { id: 'usr_101', fn: 'Kasun', ln: 'Perera', em: 'kasun@gmail.com', rides: 0, rat: '4.85 ★' },
-              { id: 'usr_102', fn: 'Dilini', ln: 'Silva', em: 'dilini@gmail.com', rides: 1, rat: '4.90 ★' },
-              { id: 'usr_103', fn: 'Nimal', ln: 'Fernando', em: 'nimal@gmail.com', rides: 0, rat: '4.70 ★' }
-            ]
+          {activeTab === 'users' && (
+            <UsersPage adminRole={adminUser?.role || ''} />
           )}
 
-          {activeTab === 'drivers' && renderGeneralTable(
-            'Driver', 
-            ['Driver ID', 'Licence No', 'Driver Name', 'Online Status', 'Wallet Balance', 'Verification'],
-            [
-              { id: 'drv_401', lic: 'LK-B1028392', name: 'Amara Silva', online: '🟢 ONLINE', wallet: 'LKR 8,420.00', status: '✅ APPROVED' },
-              { id: 'drv_402', lic: 'LK-B9302839', name: 'Sunil Cooray', online: '🔴 OFFLINE', wallet: 'LKR 12,300.00', status: '⏳ PENDING' },
-              { id: 'drv_403', lic: 'LK-B2938491', name: 'Kanishka Silva', online: '🟢 ONLINE', wallet: 'LKR 1,500.00', status: '✅ APPROVED' }
-            ]
+          {activeTab === 'drivers' && (
+            <DriversPage adminRole={adminUser?.role || ''} />
           )}
 
-          {activeTab === 'vehicles' && renderGeneralTable(
-            'Vehicle', 
-            ['Vehicle ID', 'Driver Owner', 'Licence Plate', 'Make & Model', 'Category', 'Vetting Status'],
-            [
-              { id: 'veh_901', owner: 'Amara Silva', plate: 'WP CAD-8921', mm: 'Toyota Axio (White)', cat: 'SEDAN', status: '✅ APPROVED' },
-              { id: 'veh_902', owner: 'Sunil Cooray', plate: 'WP QB-2831', mm: 'Suzuki Alto (Red)', cat: 'MINI', status: '⏳ PENDING APPROVAL' },
-              { id: 'veh_903', owner: 'Kanishka Silva', plate: 'WP KA-9382', mm: 'Bajaj RE (Blue)', cat: 'TUKTUK', status: '✅ APPROVED' }
-            ]
+          {activeTab === 'vehicles' && (
+            <VehiclesPage adminRole={adminUser?.role || ''} />
           )}
 
           {activeTab === 'finance' && (

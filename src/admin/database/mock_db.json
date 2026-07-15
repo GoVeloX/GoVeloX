@@ -58,7 +58,7 @@
       "details": "Mock database initialized with default administrative accounts.",
       "ip_address": "127.0.0.1",
       "user_agent": "System",
-      "created_at": "2026-07-11T12:52:50.423Z"
+      "created_at": "2026-07-12T07:13:33.023Z"
     },
     {
       "id": 2,
@@ -67,8 +67,108 @@
       "action": "LOGIN",
       "details": "Admin authenticated successfully",
       "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:16:46.074Z"
+    },
+    {
+      "id": 3,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "LOGIN",
+      "details": "Admin authenticated successfully",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:17:08.918Z"
+    },
+    {
+      "id": 4,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "LOGIN",
+      "details": "Admin authenticated successfully",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:18:01.618Z"
+    },
+    {
+      "id": 5,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "VEHICLE_APPROVAL",
+      "details": "Approved vehicle plate: WP QB-2831 for driver ID 402",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:18:01.851Z"
+    },
+    {
+      "id": 6,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "USER_SUSPEND",
+      "details": "Suspended passenger account kasun@gmail.com",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:18:01.882Z"
+    },
+    {
+      "id": 7,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "USER_UNSUSPEND",
+      "details": "Unsuspended passenger account kasun@gmail.com",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:18:01.913Z"
+    },
+    {
+      "id": 8,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "DRIVER_BLOCKED",
+      "details": "Set status for driver ID 402 to: BLOCKED",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:18:01.944Z"
+    },
+    {
+      "id": 9,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "DRIVER_APPROVED",
+      "details": "Set status for driver ID 402 to: APPROVED",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:18:01.990Z"
+    },
+    {
+      "id": 10,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "VEHICLE_REJECTION",
+      "details": "Rejected vehicle plate: WP KA-9382 for driver ID 403. Reason: Test rejection - documents unclear",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "created_at": "2026-07-15T07:18:02.029Z"
+    },
+    {
+      "id": 11,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "DRIVER_SUSPENDED",
+      "details": "Set status for driver ID 403 to: SUSPENDED",
+      "ip_address": "::1",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
-      "created_at": "2026-07-14T13:04:26.179Z"
+      "created_at": "2026-07-15T07:24:24.497Z"
+    },
+    {
+      "id": 12,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "DRIVER_APPROVED",
+      "details": "Set status for driver ID 403 to: APPROVED",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "created_at": "2026-07-15T07:24:40.127Z"
     }
   ],
   "login_history": [
@@ -76,9 +176,25 @@
       "id": 1,
       "email": "admin@govelox.com",
       "ip_address": "::1",
-      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
       "status": "SUCCESS",
-      "attempt_time": "2026-07-14T13:04:26.176Z"
+      "attempt_time": "2026-07-15T07:16:46.069Z"
+    },
+    {
+      "id": 2,
+      "email": "admin@govelox.com",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "status": "SUCCESS",
+      "attempt_time": "2026-07-15T07:17:08.915Z"
+    },
+    {
+      "id": 3,
+      "email": "admin@govelox.com",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8115",
+      "status": "SUCCESS",
+      "attempt_time": "2026-07-15T07:18:01.605Z"
     }
   ],
   "dashboard": {
@@ -120,5 +236,211 @@
         "time": "2 hours ago"
       }
     ]
-  }
+  },
+  "users": [
+    {
+      "id": 101,
+      "first_name": "Kasun",
+      "last_name": "Perera",
+      "email": "kasun@gmail.com",
+      "phone_number": "+94771234567",
+      "role": "PASSENGER",
+      "status": "ACTIVE",
+      "rating": 4.85,
+      "created_at": "2026-06-15T07:13:33.071Z"
+    },
+    {
+      "id": 102,
+      "first_name": "Dilini",
+      "last_name": "Silva",
+      "email": "dilini@gmail.com",
+      "phone_number": "+94777654321",
+      "role": "PASSENGER",
+      "status": "ACTIVE",
+      "rating": 4.9,
+      "created_at": "2026-06-30T07:13:33.071Z"
+    },
+    {
+      "id": 103,
+      "first_name": "Nimal",
+      "last_name": "Fernando",
+      "email": "nimal@gmail.com",
+      "phone_number": "+94711122334",
+      "role": "PASSENGER",
+      "status": "SUSPENDED",
+      "rating": 4.7,
+      "created_at": "2026-05-16T07:13:33.071Z"
+    },
+    {
+      "id": 104,
+      "first_name": "Tharindu",
+      "last_name": "Alwis",
+      "email": "tharindu@gmail.com",
+      "phone_number": "+94755556666",
+      "role": "PASSENGER",
+      "status": "ACTIVE",
+      "rating": 4.95,
+      "created_at": "2026-07-10T07:13:33.071Z"
+    },
+    {
+      "id": 401,
+      "first_name": "Amara",
+      "last_name": "Silva",
+      "email": "amara@driver.govelox.com",
+      "phone_number": "+94778888888",
+      "role": "DRIVER",
+      "status": "ACTIVE",
+      "rating": 4.8,
+      "created_at": "2026-05-31T07:13:33.071Z"
+    },
+    {
+      "id": 402,
+      "first_name": "Sunil",
+      "last_name": "Cooray",
+      "email": "sunil@driver.govelox.com",
+      "phone_number": "+94719999999",
+      "role": "DRIVER",
+      "status": "ACTIVE",
+      "rating": 4.5,
+      "created_at": "2026-07-05T07:13:33.071Z"
+    },
+    {
+      "id": 403,
+      "first_name": "Kanishka",
+      "last_name": "Silva",
+      "email": "kanishka@driver.govelox.com",
+      "phone_number": "+94752222222",
+      "role": "DRIVER",
+      "status": "ACTIVE",
+      "rating": 4.9,
+      "created_at": "2026-06-25T07:13:33.071Z"
+    },
+    {
+      "id": 404,
+      "first_name": "Ruwan",
+      "last_name": "Perera",
+      "email": "ruwan@driver.govelox.com",
+      "phone_number": "+94723333333",
+      "role": "DRIVER",
+      "status": "SUSPENDED",
+      "rating": 4.2,
+      "created_at": "2026-04-16T07:13:33.071Z"
+    }
+  ],
+  "drivers": [
+    {
+      "driver_id": 401,
+      "license_number": "LK-B1028392",
+      "is_online": true,
+      "verification_status": "APPROVED",
+      "rating": 4.8,
+      "documents": {
+        "license_url": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=500",
+        "insurance_url": "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=500",
+        "revenue_lic_url": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=500"
+      }
+    },
+    {
+      "driver_id": 402,
+      "license_number": "LK-B9302839",
+      "is_online": false,
+      "verification_status": "APPROVED",
+      "rating": 4.5,
+      "documents": {
+        "license_url": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=500",
+        "insurance_url": "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=500",
+        "revenue_lic_url": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=500"
+      }
+    },
+    {
+      "driver_id": 403,
+      "license_number": "LK-B2938491",
+      "is_online": true,
+      "verification_status": "APPROVED",
+      "rating": 4.9,
+      "documents": {
+        "license_url": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=500",
+        "insurance_url": "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=500",
+        "revenue_lic_url": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=500"
+      }
+    },
+    {
+      "driver_id": 404,
+      "license_number": "LK-B2938221",
+      "is_online": false,
+      "verification_status": "SUSPENDED",
+      "rating": 4.2,
+      "documents": {
+        "license_url": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=500",
+        "insurance_url": "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=500",
+        "revenue_lic_url": "https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=500"
+      }
+    }
+  ],
+  "vehicles": [
+    {
+      "id": 901,
+      "driver_id": 401,
+      "license_plate": "WP CAD-8921",
+      "make": "Toyota",
+      "model": "Axio",
+      "year": 2018,
+      "color": "White",
+      "category": "SEDAN",
+      "status": "APPROVED",
+      "rejection_reason": null,
+      "images": {
+        "interior_url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=500",
+        "exterior_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500"
+      }
+    },
+    {
+      "id": 902,
+      "driver_id": 402,
+      "license_plate": "WP QB-2831",
+      "make": "Suzuki",
+      "model": "Alto",
+      "year": 2017,
+      "color": "Red",
+      "category": "MINI",
+      "status": "APPROVED",
+      "rejection_reason": null,
+      "images": {
+        "interior_url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=500",
+        "exterior_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500"
+      }
+    },
+    {
+      "id": 903,
+      "driver_id": 403,
+      "license_plate": "WP KA-9382",
+      "make": "Bajaj",
+      "model": "RE Pulsar",
+      "year": 2019,
+      "color": "Blue",
+      "category": "TUKTUK",
+      "status": "REJECTED",
+      "rejection_reason": "Test rejection - documents unclear",
+      "images": {
+        "interior_url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=500",
+        "exterior_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500"
+      }
+    },
+    {
+      "id": 904,
+      "driver_id": 404,
+      "license_plate": "WP KB-2212",
+      "make": "Toyota",
+      "model": "Prius",
+      "year": 2015,
+      "color": "Black",
+      "category": "SEDAN",
+      "status": "REJECTED",
+      "rejection_reason": "Invalid Revenue License Document, expired in 2024.",
+      "images": {
+        "interior_url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=500",
+        "exterior_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500"
+      }
+    }
+  ]
 }

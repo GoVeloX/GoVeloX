@@ -212,3 +212,164 @@ export async function disableMfa(otp_code: string): Promise<{ message: string }>
   });
   return handleResponse(response);
 }
+
+// User, Driver, and Vehicle Management Typings & APIs
+export interface PassengerUser {
+  id: number | string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone_number: string;
+  status: 'ACTIVE' | 'SUSPENDED' | 'DELETED';
+  rating: number;
+  created_at: string;
+}
+
+export interface DriverUser {
+  id: number | string;
+  user_id: number | string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone_number: string;
+  license_number: string;
+  is_online: boolean;
+  verification_status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'SUSPENDED' | 'BLOCKED';
+  rating: number;
+  documents: {
+    license_url: string;
+    insurance_url: string;
+    revenue_lic_url: string;
+  };
+  vehicle: Vehicle | null;
+}
+
+export interface Vehicle {
+  id: number | string;
+  driver_id: number | string;
+  driver_name?: string;
+  license_plate: string;
+  make: string;
+  model: string;
+  year: number;
+  color: string;
+  category: 'MINI' | 'SEDAN' | 'LUXURY' | 'TUKTUK';
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  rejection_reason?: string | null;
+  images: {
+    interior_url: string;
+    exterior_url: string;
+  };
+}
+
+export async function fetchPassengers(search = '', status = 'ALL', page = 1, limit = 10): Promise<{ passengers: PassengerUser[], total: number, pages: number }> {
+  const response = await fetch(`${API_BASE}/users?search=${encodeURIComponent(search)}&status=${status}&page=${page}&limit=${limit}`, {
+    method: 'GET',
+    headers: getAuthHeaders()
+  });
+  return handleResponse(response);
+}
+
+export async function fetchPassengerById(id: number | string): Promise<PassengerUser> {
+  const response = await fetch(`${API_BASE}/users/${id}`, {
+    method: 'GET',
+    headers: getAuthHeaders()
+  });
+  return handleResponse(response);
+}
+
+export async function updatePassenger(id: number | string, data: Partial<PassengerUser>): Promise<PassengerUser> {
+  const response = await fetch(`${API_BASE}/users/${id}`, {
+    method: 'PUT',
+    headers: getAuthHeaders(),
+    body: JSON.stringify(data)
+  });
+  return handleResponse(response);
+}
+
+export async function suspendPassenger(id: number | string): Promise<PassengerUser> {
+  const response = await fetch(`${API_BASE}/users/${id}/suspend`, {
+    method: 'POST',
+    headers: getAuthHeaders()
+  });
+  return handleResponse(response);
+}
+
+export async function deletePassenger(id: number | string): Promise<{ message: string }> {
+  const response = await fetch(`${API_BASE}/users/${id}`, {
+    method: 'DELETE',
+    headers: getAuthHeaders()
+  });
+  return handleResponse(response);
+}
+
+export async function fetchDrivers(search = '', onlineStatus = 'ALL', verificationStatus = 'ALL', page = 1, limit = 10): Promise<{ drivers: DriverUser[], total: number, pages: number }> {
+  const response = await fetch(
+    `${API_BASE}/drivers?search=${encodeURIComponent(search)}&online_status=${onlineStatus}&verification_status=${verificationStatus}&page=${page}&limit=${limit}`,
+    {
+      method: 'GET',
+      headers: getAuthHeaders()
+    }
+  );
+  return handleResponse(response);
+}
+
+export async function fetchDriverById(id: number | string): Promise<DriverUser> {
+  const response = await fetch(`${API_BASE}/drivers/${id}`, {
+    method: 'GET',
+    headers: getAuthHeaders()
+  });
+  return handleResponse(response);
+}
+
+export async function verifyDriver(id: number | string, status: 'APPROVED' | 'REJECTED'): Promise<{ message: string }> {
+  const response = await fetch(`${API_BASE}/drivers/${id}/verify`, {
+    method: 'POST',
+    headers: getAuthHeaders(),
+    body: JSON.stringify({ status })
+  });
+  return handleResponse(response);
+}
+
+export async function updateDriverStatus(id: number | string, status: 'APPROVED' | 'SUSPENDED' | 'BLOCKED'): Promise<{ message: string }> {
+  const response = await fetch(`${API_BASE}/drivers/${id}/status`, {
+    method: 'POST',
+    headers: getAuthHeaders(),
+    body: JSON.stringify({ status })
+  });
+  return handleResponse(response);
+}
+
+export async function fetchVehicles(status = 'ALL', page = 1, limit = 10): Promise<{ vehicles: Vehicle[], total: number, pages: number }> {
+  const response = await fetch(`${API_BASE}/vehicles?status=${status}&page=${page}&limit=${limit}`, {
+    method: 'GET',
+    headers: getAuthHeaders()
+  });
+  return handleResponse(response);
+}
+
+export async function approveVehicle(id: number | string): Promise<{ message: string }> {
+  const response = await fetch(`${API_BASE}/vehicles/${id}/approve`, {
+    method: 'POST',
+    headers: getAuthHeaders()
+  });
+  return handleResponse(response);
+}
+
+export async function rejectVehicle(id: number | string, reason: string): Promise<{ message: string }> {
+  const response = await fetch(`${API_BASE}/vehicles/${id}/reject`, {
+    method: 'POST',
+    headers: getAuthHeaders(),
+    body: JSON.stringify({ reason })
+  });
+  return handleResponse(response);
+}
+
+export async function fetchVehicleHistory(): Promise<Vehicle[]> {
+  const response = await fetch(`${API_BASE}/vehicles/history`, {
+    method: 'GET',
+    headers: getAuthHeaders()
+  });
+  return handleResponse(response);
+}
+
