@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { LayoutDashboard, Shield, Users, Compass, ShieldAlert, UsersRound, LogOut, TrendingUp, AlertCircle, LifeBuoy, Tag, Megaphone } from 'lucide-react';
+import { LayoutDashboard, Shield, Users, Compass, UsersRound, LogOut, TrendingUp, AlertCircle, LifeBuoy, Tag, Megaphone, BarChart2, FileText } from 'lucide-react';
 import AdminLogin from './admin/pages/AdminLogin.tsx';
 import Dashboard from './admin/pages/Dashboard.tsx';
 import SettingsPage from './admin/pages/Settings.tsx';
@@ -10,10 +10,13 @@ import ComplaintsPage from './admin/pages/Complaints.tsx';
 import CustomerSupportPage from './admin/pages/CustomerSupport.tsx';
 import CouponsPage from './admin/pages/Coupons.tsx';
 import PromotionsPage from './admin/pages/Promotions.tsx';
+import FinancePage from './admin/pages/Finance.tsx';
+import AnalyticsPage from './admin/pages/Analytics.tsx';
+import ReportsPage from './admin/pages/Reports.tsx';
 
 import { refreshAccessToken } from './admin/services/adminApi.ts';
 
-type PageTab = 'dashboard' | 'settings' | 'users' | 'drivers' | 'vehicles' | 'finance' | 'complaints' | 'support' | 'coupons' | 'promotions';
+type PageTab = 'dashboard' | 'settings' | 'users' | 'drivers' | 'vehicles' | 'finance' | 'complaints' | 'support' | 'coupons' | 'promotions' | 'analytics' | 'reports';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -93,6 +96,10 @@ function App() {
       case 'settings':
         return role === 'Super Admin'; // Settings panel handles critical logs / admin configs
       case 'finance':
+        return ['Super Admin', 'Administrator', 'Finance Manager'].includes(role);
+      case 'analytics':
+        return ['Super Admin', 'Administrator', 'Finance Manager'].includes(role);
+      case 'reports':
         return ['Super Admin', 'Administrator', 'Finance Manager'].includes(role);
       case 'complaints':
       case 'support':
@@ -183,16 +190,42 @@ function App() {
           )}
 
           {canAccessTab('finance') && (
-            <button
-              onClick={() => setActiveTab('finance')}
-              className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all cursor-pointer ${
-                activeTab === 'finance'
-                  ? 'bg-gradient-to-r from-sky-500/10 to-indigo-500/5 border border-sky-500/20 text-sky-400'
-                  : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 border border-transparent'
-              }`}
-            >
-              <TrendingUp size={18} /> Finance / Revenue
-            </button>
+            <>
+              <div className="pt-2 pb-1">
+                <div className="h-px bg-slate-800/80 mb-2"></div>
+                <span className="px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Finance & Analytics</span>
+              </div>
+              <button
+                onClick={() => setActiveTab('finance')}
+                className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                  activeTab === 'finance'
+                    ? 'bg-gradient-to-r from-emerald-500/10 to-sky-500/5 border border-emerald-500/20 text-emerald-400'
+                    : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 border border-transparent'
+                }`}
+              >
+                <TrendingUp size={18} /> Finance / Revenue
+              </button>
+              <button
+                onClick={() => setActiveTab('analytics')}
+                className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                  activeTab === 'analytics'
+                    ? 'bg-gradient-to-r from-sky-500/10 to-indigo-500/5 border border-sky-500/20 text-sky-400'
+                    : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 border border-transparent'
+                }`}
+              >
+                <BarChart2 size={18} /> Analytics
+              </button>
+              <button
+                onClick={() => setActiveTab('reports')}
+                className={`w-full flex items-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                  activeTab === 'reports'
+                    ? 'bg-gradient-to-r from-purple-500/10 to-indigo-500/5 border border-purple-500/20 text-purple-400'
+                    : 'text-slate-400 hover:bg-slate-900/50 hover:text-slate-200 border border-transparent'
+                }`}
+              >
+                <FileText size={18} /> Reports
+              </button>
+            </>
           )}
 
           <div className="pt-2 pb-1">
@@ -357,31 +390,15 @@ function App() {
           )}
 
           {activeTab === 'finance' && (
-            <div className="bg-[#101726]/60 border border-slate-800 rounded-2xl p-6 backdrop-blur-md space-y-6">
-              <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-                <TrendingUp size={20} className="text-indigo-400" /> Revenue & Financial Ledger
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-slate-950/40 p-5 rounded-xl border border-slate-850">
-                  <span className="text-xs text-slate-500 font-medium">System Share Revenue</span>
-                  <span className="block text-xl font-bold text-emerald-400 mt-1">LKR 975,400.00</span>
-                </div>
-                <div className="bg-slate-950/40 p-5 rounded-xl border border-slate-850">
-                  <span className="text-xs text-slate-500 font-medium">Pending Driver Payouts</span>
-                  <span className="block text-xl font-bold text-amber-400 mt-1">LKR 142,300.00</span>
-                </div>
-                <div className="bg-slate-950/40 p-5 rounded-xl border border-slate-850">
-                  <span className="text-xs text-slate-500 font-medium">Completed Card Withdrawals</span>
-                  <span className="block text-xl font-bold text-slate-300 mt-1">LKR 3,120,400.00</span>
-                </div>
-              </div>
-              <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl flex items-center gap-3">
-                <ShieldAlert size={18} className="text-sky-400 shrink-0" />
-                <span className="text-xs text-slate-400 leading-normal">
-                  All financials are audits log tracked automatically. Access to transfer gateways requires dual-approval by Super Admin.
-                </span>
-              </div>
-            </div>
+            <FinancePage adminRole={adminUser?.role || ''} />
+          )}
+
+          {activeTab === 'analytics' && (
+            <AnalyticsPage adminRole={adminUser?.role || ''} />
+          )}
+
+          {activeTab === 'reports' && (
+            <ReportsPage adminRole={adminUser?.role || ''} />
           )}
 
           {activeTab === 'complaints' && (

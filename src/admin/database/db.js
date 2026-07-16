@@ -1756,3 +1756,71 @@ export async function rejectVehicle(id, reason) {
   }
 }
 
+// ─── Finance & Analytics Module ────────────────────────
+
+export async function fetchFinancialStats() {
+  return mockData.finance_stats || {
+    totalRevenue: 3450000,
+    platformCommission: 690000,
+    driverEarnings: 2760000,
+    pendingPayouts: 142300,
+    walletTransactions: 3120400
+  };
+}
+
+export async function fetchTransactions(filters = {}) {
+  return mockData.transactions || [
+    { id: 'TXN-1001', date: new Date().toISOString(), type: 'WALLET_TOPUP', amount: 5000, status: 'COMPLETED', user: 'Kasun Perera', commission: 0 },
+    { id: 'TXN-1002', date: new Date(Date.now() - 86400000).toISOString(), type: 'RIDE_PAYMENT', amount: 850, status: 'COMPLETED', user: 'Dilini Silva', commission: 170 },
+    { id: 'TXN-1003', date: new Date(Date.now() - 86400000*2).toISOString(), type: 'DRIVER_PAYOUT', amount: 15000, status: 'PENDING', driver: 'Amara Silva', commission: 0 },
+    { id: 'TXN-1004', date: new Date(Date.now() - 86400000*3).toISOString(), type: 'REFUND', amount: 450, status: 'COMPLETED', user: 'Nimal Fernando', commission: 0 },
+  ];
+}
+
+export async function processRefund(transactionId) {
+  return { success: true, transactionId, status: 'REFUNDED' };
+}
+
+export async function fetchAnalyticsData(timeframe = 'monthly') {
+  return mockData.analytics || {
+    revenue: [
+      { name: 'Jan', value: 400000 },
+      { name: 'Feb', value: 300000 },
+      { name: 'Mar', value: 200000 },
+      { name: 'Apr', value: 278000 },
+      { name: 'May', value: 189000 },
+      { name: 'Jun', value: 239000 },
+      { name: 'Jul', value: 349000 },
+    ],
+    rideAnalytics: [
+      { name: 'Mini', rides: 400 },
+      { name: 'Sedan', rides: 300 },
+      { name: 'Luxury', rides: 200 },
+      { name: 'TukTuk', rides: 800 },
+    ],
+    userGrowth: [
+      { name: 'Jan', users: 1000 },
+      { name: 'Feb', users: 1500 },
+      { name: 'Mar', users: 2000 },
+      { name: 'Apr', users: 2800 },
+      { name: 'May', users: 3500 },
+      { name: 'Jun', users: 4200 },
+      { name: 'Jul', users: 5000 },
+    ]
+  };
+}
+
+export async function fetchReportData(type) {
+  if (type === 'driver') {
+    return [
+      { Driver: 'Amara Silva', Rides: 120, Earnings: 85000, Rating: 4.8 },
+      { Driver: 'Sunil Cooray', Rides: 95, Earnings: 60000, Rating: 4.5 },
+    ];
+  }
+  return [
+    { Date: '2026-07-01', Revenue: 15000, Rides: 45, ActiveDrivers: 12 },
+    { Date: '2026-07-02', Revenue: 18000, Rides: 50, ActiveDrivers: 15 },
+    { Date: '2026-07-03', Revenue: 12000, Rides: 35, ActiveDrivers: 10 },
+    { Date: '2026-07-04', Revenue: 22000, Rides: 65, ActiveDrivers: 18 },
+  ];
+}

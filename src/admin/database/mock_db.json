@@ -209,6 +209,26 @@
       "ip_address": "::1",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
       "created_at": "2026-07-15T17:13:27.277Z"
+    },
+    {
+      "id": 17,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "LOGIN",
+      "details": "Admin authenticated successfully",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "created_at": "2026-07-16T06:55:11.135Z"
+    },
+    {
+      "id": 18,
+      "admin_id": 1,
+      "admin_email": "admin@govelox.com",
+      "action": "REFUND_PROCESSED",
+      "details": "Refund processed for TXN-1002.",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "created_at": "2026-07-16T06:56:27.296Z"
     }
   ],
   "login_history": [
@@ -251,6 +271,14 @@
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
       "status": "SUCCESS",
       "attempt_time": "2026-07-15T17:10:39.377Z"
+    },
+    {
+      "id": 6,
+      "email": "admin@govelox.com",
+      "ip_address": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
+      "status": "SUCCESS",
+      "attempt_time": "2026-07-16T06:55:11.126Z"
     }
   ],
   "dashboard": {
@@ -618,10 +646,17 @@
       "category": "Payment Issue",
       "subject": "Double charged for a single trip",
       "description": "My credit card was charged twice for the same trip ID #GVX-88291. I can see two transactions on my bank statement for LKR 620 each.",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "assigned_to": null,
-      "replies": [],
+      "replies": [
+        {
+          "id": 1784184963549,
+          "admin_name": "admin@govelox.com",
+          "message": "bb",
+          "created_at": "2026-07-16T06:56:03.549Z"
+        }
+      ],
       "created_at": "2026-07-15T16:28:15.900Z"
     }
   ],

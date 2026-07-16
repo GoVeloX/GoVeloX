@@ -70,7 +70,12 @@ import {
     fetchOffers,
     createOffer,
     updateOffer,
-    deleteOffer
+    deleteOffer,
+    fetchFinancialStats,
+    fetchTransactions,
+    processRefund,
+    fetchAnalyticsData,
+    fetchReportData
 } from './database/db.js';
 
 import {
@@ -1290,6 +1295,27 @@ app.delete('/api/admin/promotions/offers/:id', authenticateToken, async (req, re
         if (!r) return res.status(404).json({ error_code: 'NOT_FOUND', message: 'Offer not found.' });
         return res.json({ message: 'Offer deleted.' });
     } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to delete offer.' }); }
+});
+
+// --- Finance & Analytics ---
+app.get('/api/finance/stats', authenticateToken, async (req, res) => {
+    try { return res.json(await fetchFinancialStats()); } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch financial stats.' }); }
+});
+app.get('/api/finance/transactions', authenticateToken, async (req, res) => {
+    try { return res.json(await fetchTransactions(req.query)); } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch transactions.' }); }
+});
+app.post('/api/finance/refund', authenticateToken, async (req, res) => {
+    try { 
+        const result = await processRefund(req.body.transactionId);
+        await createAuditLog(req.admin.id, req.admin.email, 'REFUND_PROCESSED', `Refund processed for ${req.body.transactionId}.`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Unknown');
+        return res.json(result); 
+    } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to process refund.' }); }
+});
+app.get('/api/analytics/charts', authenticateToken, async (req, res) => {
+    try { return res.json(await fetchAnalyticsData(req.query.timeframe)); } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch analytics.' }); }
+});
+app.get('/api/reports/generate', authenticateToken, async (req, res) => {
+    try { return res.json(await fetchReportData(req.query.type)); } catch (err) { return res.status(500).json({ error_code: 'SYS_ERR_500', message: 'Failed to fetch report data.' }); }
 });
 
 // Start server
